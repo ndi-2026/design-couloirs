@@ -1,6 +1,7 @@
 // État partagé du couloir (Zustand). Même principe que le store prévu dans la spec.
 import { create } from 'zustand';
 import { SECTIONS } from './sections';
+import { chargerCartes } from '../donnees';
 
 function indexDepart() {
   const id = new URLSearchParams(location.search).get('section');
@@ -22,7 +23,21 @@ export const useMusee = create((set, get) => ({
   accueil: null,        // point de vue de départ de la section
   teleport: 0,          // incrémenté pour placer la caméra sans animation
   transition: null,     // { de, vers, sens }
-  cartes: [],           // ids des œuvres dont la carte est obtenue
+  catalogue: [],        // toutes les cartes, fournies par la couche src/donnees
+  etatCatalogue: 'attente', // 'attente' | 'chargement' | 'pret' | 'erreur'
+  erreurCatalogue: null,
+  cartesObtenues: [],   // ids des cartes obtenues (vue 2D : description lisible)
+
+  chargerCatalogue: async () => {
+    if (get().etatCatalogue !== 'attente') return; // un seul chargement
+    set({ etatCatalogue: 'chargement' });
+    try {
+      set({ catalogue: await chargerCartes(), etatCatalogue: 'pret' });
+    } catch (e) {
+      console.error('[cartes]', e);
+      set({ etatCatalogue: 'erreur', erreurCatalogue: e.message });
+    }
+  },
 
   setAccueil: (vue) => set((s) => ({ accueil: vue, vue, teleport: s.teleport + 1 })),
 
@@ -58,6 +73,8 @@ export const useMusee = create((set, get) => ({
   sauterA: (i) => { majUrl(SECTIONS[i].id); set({ index: i, mode: 'couloir', transition: null }); },
 
   basculerCarte: (id) => set((s) => ({
-    cartes: s.cartes.includes(id) ? s.cartes.filter((c) => c !== id) : [...s.cartes, id],
+    cartesObtenues: s.cartesObtenues.includes(id)
+      ? s.cartesObtenues.filter((c) => c !== id)
+      : [...s.cartesObtenues, id],
   })),
 }));
