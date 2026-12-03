@@ -21,6 +21,7 @@ Deuxième marche du couloir : rendu « PS2 propre ». On quitte le PS1 sans êtr
 - Plus de tremblement des sommets (`appliquerPS1` abandonné).
 - Ombrage doux par pixel (Phong / Standard simple), pas encore d'ombres portées.
 - Brouillard léger, seulement pour fondre le fond du couloir.
+- **Filtre Instagram** (2010–2012, Hipstamatic) côté skeuo : couleurs chaudes un peu sépia, noirs délavés, vignettage. Il s'efface quand le joueur passe côté flat : l'image redevient nette et neutre, comme l'interface d'iOS 7.
 - **Bascule de matière sur la longueur** : la première moitié du couloir est skeuomorphe, la seconde flat. La bascule se fait au milieu, **nette**, comme une mise à jour iOS : aucune zone de transition.
 
 ## Palette
@@ -36,6 +37,8 @@ Deuxième marche du couloir : rendu « PS2 propre ». On quitte le PS1 sans êtr
 
 ## Décor
 
+- **Fenêtres sur un parc** (ciel clair, pelouse, arbres) : elles racontent aussi la bascule. Côté skeuo, petites fenêtres en bois à croisillons ; côté flat, une grande baie vitrée du sol au plafond, façon Apple Store. Le parc se voit de mieux en mieux en avançant, l'environnement reste le grand sujet de la période.
+- **Cartels sur iPad** : à côté de chaque tableau, un iPad sur pied (ou fixé au mur) avec le titre, l'année et un QR code, comme dans les musées connectés de 2012. Il est dessiné dans le `Cadre` de la scène.
 - **Zone skeuo** : plinthes et lambris en bois, une banquette de musée en cuir capitonné, un tapis de feutre vert au sol (clin d'œil à Game Center).
 - **Zone flat** : murs nus, une bande de couleurs vives à hauteur d'œil (les accents iOS 7), un banc blanc géométrique, une plante en pot blanc parfaitement ronde.
 - **La webcam** : petit boîtier noir au plafond, dans un coin près de la porte (zone flat), voyant vert qui clignote lentement. Elle ne bouge pas : ce sont les yeux de 2041 qui suivront la caméra, ici ce n'est qu'une amorce.
@@ -73,7 +76,7 @@ Images à trouver et à déposer dans `moodboard/` (puis à renommer et à lége
 ## État
 
 - [x] Brief validé (periode.md + moodboard)
-- [ ] ambiance
+- [x] ambiance
 - [ ] structure
 - [ ] eclairage
 - [ ] decor
