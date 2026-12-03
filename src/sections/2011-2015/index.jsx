@@ -1,7 +1,7 @@
 // 2011–2015 : brief dans periode.md.
 // Rendu « PS2 propre » : résolution moyenne, textures lissées, pas de tremblement des sommets.
 // Décor skeuomorphe sur tout le couloir : lin d'iOS 5, lambris de noyer, parquet, fenêtres en bois sur un parc.
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { useThree } from '@react-three/fiber';
@@ -17,6 +17,7 @@ const SKEUO = {
   plafond: '#3b2a1e',
   plafondFonce: '#2e2016',
   cuir: '#8b5a3c',
+  laiton: '#b08d57',
 };
 
 const style = {
@@ -254,6 +255,77 @@ function Plafond({ dims }) {
   );
 }
 
+/* ------------------------------------------------------------------ éclairage */
+
+// Lumière de musée chaude (suspensions à globe opalin) + soleil d'après-midi par les deux fenêtres.
+// Pas d'ombres portées (rendu « PS2 propre »).
+const HAUT_GLOBE = 3.0;
+
+// Cible d'un spot : un objet posé dans la scène.
+function useCible(position) {
+  return useMemo(() => {
+    const o = new THREE.Object3D();
+    o.position.set(...position);
+    return o;
+  }, [position[0], position[1], position[2]]); // eslint-disable-line react-hooks/exhaustive-deps
+}
+
+function Spot({ position, cible, ...props }) {
+  const target = useCible(cible);
+  return (
+    <>
+      <primitive object={target} />
+      <spotLight position={position} target={target} decay={2} {...props} />
+    </>
+  );
+}
+
+// Suspension : fil, cache en laiton, globe opalin lumineux, et la lumière juste dessous.
+function Suspension({ z, H }) {
+  return (
+    <group position-z={z}>
+      <mesh position-y={(H + HAUT_GLOBE + 0.2) / 2}>
+        <cylinderGeometry args={[0.008, 0.008, H - HAUT_GLOBE - 0.2, 4]} />
+        <meshStandardMaterial color="#1a120c" />
+      </mesh>
+      <mesh position-y={HAUT_GLOBE + 0.17}>
+        <cylinderGeometry args={[0.04, 0.07, 0.08, 12]} />
+        <meshStandardMaterial color={SKEUO.laiton} metalness={0.7} roughness={0.35} />
+      </mesh>
+      <mesh position-y={HAUT_GLOBE}>
+        <sphereGeometry args={[0.15, 20, 14]} />
+        <meshStandardMaterial color="#fff4e0" emissive="#ffd9a0" emissiveIntensity={1.4} />
+      </mesh>
+      <pointLight position-y={HAUT_GLOBE - 0.25} intensity={9} decay={2} color="#ffcf8f" />
+    </group>
+  );
+}
+
+function Eclairage({ dims, style: s }) {
+  const { largeur: W, hauteur: H, longueur: L } = dims;
+  const k = s.lumiere ?? 1;
+  // Suspensions de part et d'autre de la fenêtre du milieu, et une près de la porte.
+  const suspensions = [2.5, -2.5, -L / 2 + 2];
+  return (
+    <>
+      {/* Base douce : ciel chaud, rebond brun du parquet. */}
+      <hemisphereLight args={['#ffe9cc', '#3a2414', 0.9 * k]} />
+      <ambientLight intensity={0.2 * k} />
+      {suspensions.map((z) => <Suspension key={z} z={z} H={H} />)}
+      {/* Lumière hors champ au-dessus du point de vue de départ : éclaire le premier plan. */}
+      <pointLight position={[0, H - 0.4, L / 2 - 1.5]} intensity={8 * k} decay={2} color="#ffcf8f" />
+      {/* Soleil : chaque fenêtre projette une tache claire sur le parquet, côté opposé. */}
+      {[-1, 1].map((c) => (
+        <Spot key={c} position={[c * (W / 2 + 2.5), 5.2, 0.6]} cible={[-c * 1.2, 0, -0.4]}
+          angle={0.32} penumbra={0.7} intensity={70 * k} color="#fff0d2" />
+      ))}
+      {/* La porte du fond, éclairée de face pour rester lisible. */}
+      <Spot position={[0, H - 0.3, -L / 2 + 1.8]} cible={[0, 1.3, -L / 2]}
+        angle={0.6} penumbra={0.6} intensity={35 * k} color="#ffd9a8" />
+    </>
+  );
+}
+
 /* ------------------------------------------------------------------ filtre Instagram */
 
 // Filtre façon Instagram 2011 (Valencia / Earlybird) : chaleur, sépia léger, noirs délavés, vignettage.
@@ -290,4 +362,4 @@ function PostEffets() {
   return null;
 }
 
-export default { style, Murs, Sol, Plafond, PostEffets };
+export default { style, Murs, Sol, Plafond, Eclairage, PostEffets };

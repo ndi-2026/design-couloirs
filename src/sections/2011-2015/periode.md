@@ -19,6 +19,7 @@ Deuxième marche du couloir : rendu « PS2 propre ». On quitte le PS1 sans êtr
 - Textures 128 px, **lissées** (plus de `pixeliser`), dessinées au canvas : lin, veines du bois, surpiqûres du cuir.
 - Plus de tremblement des sommets (`appliquerPS1` abandonné).
 - Ombrage doux par pixel (Phong / Standard simple), pas encore d'ombres portées.
+- Éclairage : suspensions à globe opalin et cache en laiton (lumière chaude), un spot sur la porte, une lumière hors champ pour le premier plan, un soleil discret par chaque fenêtre.
 - Pas de brouillard (essayé : il rendait le fond du couloir laiteux).
 - **Filtre Instagram** (2010–2012, Hipstamatic) sur toute la scène : couleurs chaudes un peu sépia, noirs délavés, vignettage.
 - Un seul décor sur toute la longueur. (Essayé puis abandonné : une bascule au milieu vers une moitié flat iOS 7, blanche ; la transition déplaisait et la moitié flat paraissait inachevée.)
@@ -77,7 +78,7 @@ Images à trouver et à déposer dans `moodboard/` (puis à renommer et à lége
 - [x] Brief validé (periode.md + moodboard)
 - [x] ambiance
 - [x] structure
-- [ ] eclairage
+- [x] eclairage
 - [ ] decor
 - [ ] cadres
 - [ ] cartes
