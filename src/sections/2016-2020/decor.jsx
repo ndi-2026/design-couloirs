@@ -7,12 +7,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { textureCanvas, useJetable } from '../../moteur/outils';
-
-// Hasard reproductible : même décor à chaque chargement.
-function hasard(graine) {
-  let s = graine;
-  return () => ((s = (s * 16807) % 2147483647) / 2147483647);
-}
+import { hasard, useCompteurLikes } from './likes';
 
 const POLICE_CURSIVE = '"Segoe Script", "Brush Script MT", "Snell Roundhand", cursive';
 
@@ -145,9 +140,8 @@ function RingLight({ position, cible }) {
 
 /* ------------------------------------------------------------------ compteurs de likes */
 
-function dessinLikes(nombre, couleur) {
-  return (g, w, h) => {
-    g.clearRect(0, 0, w, h);
+function dessinLikes(couleur) {
+  return (g, w, h, nombre) => {
     const r = h * 0.35;
     // Bulle arrondie avec une petite pointe en bas, façon notification.
     g.fillStyle = couleur;
@@ -168,34 +162,8 @@ function dessinLikes(nombre, couleur) {
 
 // Compteur qui flotte et monte tout seul : quelqu'un, quelque part, « aime » ce que tu regardes.
 function CompteurLikes({ position, cible, couleur, graine }) {
-  const tirage = useMemo(() => hasard(graine), [graine]);
-  const nombre = useRef(800 + Math.floor(tirage() * 1500));
-  const canvas = useMemo(() => document.createElement('canvas'), []);
-  const tex = useJetable(() => {
-    canvas.width = 320;
-    canvas.height = 120;
-    const t = new THREE.CanvasTexture(canvas);
-    t.colorSpace = THREE.SRGBColorSpace;
-    return t;
-  }, [canvas]);
-  const dessiner = () => {
-    dessinLikes(nombre.current, couleur)(canvas.getContext('2d'), canvas.width, canvas.height);
-    tex.needsUpdate = true;
-  };
-  useEffect(() => {
-    dessiner();
-    let minuteur;
-    const suivant = () => {
-      minuteur = setTimeout(() => {
-        nombre.current += 1 + Math.floor(tirage() * 4);
-        dessiner();
-        suivant();
-      }, 700 + tirage() * 1800);
-    };
-    suivant();
-    return () => clearTimeout(minuteur);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tex]);
+  const dessin = useMemo(() => dessinLikes(couleur), [couleur]);
+  const tex = useCompteurLikes({ graine, largeur: 320, hauteur: 120, dessin });
   const groupe = useRef();
   const angle = Math.atan2(cible[0] - position[0], cible[2] - position[2]);
   useFrame(({ clock }) => {

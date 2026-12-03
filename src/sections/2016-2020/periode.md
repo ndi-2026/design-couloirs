@@ -61,6 +61,6 @@ Aucune image pour l'instant.
 - [x] structure
 - [x] eclairage
 - [x] decor
-- [ ] cadres
+- [x] cadres
 - [ ] cartes
 - [ ] transition

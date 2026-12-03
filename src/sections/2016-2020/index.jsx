@@ -1,8 +1,11 @@
 // 2016–2020 : « le musée instagrammable ». Pop, lisse, avec un premier malaise.
-// Étapes faites : ambiance, structure, éclairage, décor (voir decor.jsx). Le reste vient encore du moteur.
+// Étapes faites : ambiance, structure, éclairage, décor (decor.jsx), cadres (cadre.jsx).
+// Le reste vient encore du moteur.
 import { useMemo } from 'react';
 import * as THREE from 'three';
+import { Cadre } from './cadre';
 import { Decor } from './decor';
+import { hasard } from './likes';
 import { textureCanvas, useJetable } from '../../moteur/outils';
 
 const style = {
@@ -20,12 +23,6 @@ const style = {
 };
 
 /* ------------------------------------------------------------------ textures */
-
-// Hasard reproductible : les motifs sont identiques à chaque chargement.
-function hasard(graine) {
-  let s = graine;
-  return () => ((s = (s * 16807) % 2147483647) / 2147483647);
-}
 
 // Mur long : rose en haut, aplat corail en bas, bord ondulé façon Memphis souligné d'or.
 // `vagues` : nombre d'ondulations sur la longueur du mur.
@@ -241,4 +238,4 @@ function Eclairage({ dims, style: s }) {
   );
 }
 
-export default { style, Murs, Sol, Plafond, Eclairage, Decor };
+export default { style, Murs, Sol, Plafond, Eclairage, Decor, Cadre };
