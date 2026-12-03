@@ -2,12 +2,12 @@
 
 ## La période
 
-Le tournant. L'environnement est encore là (accord de Paris, marches pour le climat, batteries géantes), mais l'IA s'installe sans bruit : AlphaGo, le Transformer, les deepfakes, les algorithmes de recommandation. Ce sont aussi les années des musées à selfies et du fil Instagram. La période se ferme sur le confinement de 2020.
+Le tournant. L'environnement est encore là (accord de Paris, marches pour le climat, batteries géantes), mais l'IA s'installe sans bruit : AlphaGo, le Transformer, les deepfakes, les algorithmes de recommandation. Ce sont aussi les années des musées à selfies (Museum of Ice Cream, murs roses, arches, néons) et du fil Instagram.
 Cartes provisoires actuelles : AlphaGo, batterie géante d'Hornsdale, première image d'un trou noir, vaccin à ARNm.
 
 ## Ce qu'on veut faire ressentir
 
-Pop, avec du malaise. À l'entrée, un musée à selfies coloré, lisse, « fait pour être photographié ». Mais il est un peu trop parfait : premier sentiment d'être regardé. En avançant vers la porte, ça se refroidit : on arrive en 2020, couloir vide, marquages de distanciation.
+Pop, avec du malaise. Tout le couloir est un musée à selfies : coloré, lisse, « fait pour être photographié ». Mais il est un peu trop parfait, trop mis en scène : premier sentiment d'être regardé. (Choix : pas de bascule froide vers 2020, le couloir reste instagrammable d'un bout à l'autre.)
 
 ## Rendu technique visé
 
@@ -23,15 +23,18 @@ Troisième marche sur huit : on quitte le rétro sans arriver au moderne (look P
 |---|---|
 | Fond / brouillard | `#d6b9c3` (rose poudré grisé) |
 | Murs | `#f0c4cc` (rose millennial) |
-| Sol (base terrazzo) | `#e6ded4` |
-| Plafond | `#f7eff1` |
+| Bas des murs, arche du fond | `#ec8f86` (corail) |
+| Liserés | `#d4a95a` (or) |
+| Sol (base terrazzo rosé) | `#f2dcd5` |
+| Plafond | `#f9e9ec` |
 | Cadres | `#c9a46a` (laiton) |
 | Accent néon | `#ff4f9a` |
-| Fin de section (2020, froid clinique) | `#a9bccb` |
+| Confettis Memphis | `#9ed8c6` (menthe) + néon, or, corail, blanc |
 
 ## Décor
 
-À compléter. Pistes : néons en écriture cursive, plantes monstera, terrazzo, ring lights ; vers la porte, rubalise, autocollants « 1 m » au sol, distributeur de gel.
+Structure : murs rose en haut, aplat corail en bas avec un bord ondulé façon Memphis souligné d'or ; mur du fond en « mur à selfie » (grande arche corail autour de la porte, confettis Memphis) ; sol en terrazzo rosé poli ; plinthes et corniche blanc laqué.
+Objets (à compléter) : pistes : néons en écriture cursive, plantes monstera, ring lights, compteurs de « likes », balançoire ou piscine à balles.
 
 ## Placement des cartes
 
@@ -49,7 +52,7 @@ Aucune image pour l'instant.
 
 - [ ] Brief validé (periode.md + moodboard)
 - [x] ambiance
-- [ ] structure
+- [x] structure
 - [ ] eclairage
 - [ ] decor
 - [ ] cadres
