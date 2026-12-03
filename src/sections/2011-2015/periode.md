@@ -63,6 +63,8 @@ Couloir allongé à 16 m. On ne dépasse pas `z 0.85` pour laisser la porte et l
 
 Un **« glisser pour déverrouiller »** façon iOS 6 : l'écran devient un écran de verrouillage, le curseur glisse tout seul, et l'année défile à la place de l'heure.
 
+Détail (`transition.jsx`, `transition.css`, ~2,5 s) : fondu vers l'écran de verrouillage (barres noires brillantes, lin sombre) ; écran couvert à 0,4 s, la section change et l'année défile en grande typo fine ; le bouton argenté glisse à 1,35 s ; à 1,95 s la barre du haut remonte, celle du bas descend et l'écran s'efface. Avec « réduire les animations » : pas de reflet ni d'écartement des barres (fondu seul), mais le bouton glisse toujours.
+
 ## Moodboard
 
 Images à trouver et à déposer dans `moodboard/` (puis à renommer et à légender ici) :
@@ -83,4 +85,4 @@ Images à trouver et à déposer dans `moodboard/` (puis à renommer et à lége
 - [x] decor
 - [x] cadres
 - [x] cartes
-- [ ] transition
+- [x] transition

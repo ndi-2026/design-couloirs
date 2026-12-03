@@ -7,6 +7,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { useFrame, useThree } from '@react-three/fiber';
 import { RoundedBox } from '@react-three/drei';
 import { textureCanvas, useJetable } from '../../moteur/outils';
+import Transition from './transition';
 
 // Palette du brief.
 const SKEUO = {
@@ -600,4 +601,4 @@ function PostEffets() {
   return null;
 }
 
-export default { style, Murs, Sol, Plafond, Eclairage, Decor, Cadre, PostEffets };
+export default { style, Murs, Sol, Plafond, Eclairage, Decor, Cadre, PostEffets, Transition };
