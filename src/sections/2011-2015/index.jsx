@@ -94,8 +94,8 @@ function parc(g, w, h) {
 
 /* ------------------------------------------------------------------ géométrie des murs */
 
-const BAS_FENETRE = 2.6;     // fenêtres au-dessus des cadres
-const HAUT_FENETRE = 3.5;
+const BAS_FENETRE = 2.75;    // fenêtres au-dessus des cadres (haut des cadres : 2,52 m)
+const HAUT_FENETRE = 3.65;
 const LARGEUR_FENETRE = 1.1;
 const LARGEUR_PORTE = 1.8;   // porte du moteur (1,6 m) + jeu : rien ne doit la recouvrir
 const TUILE_LIN = 0.5;       // taille d'une tuile de lin (m) : fils fins

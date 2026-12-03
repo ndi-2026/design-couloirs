@@ -39,7 +39,7 @@ Deuxième marche du couloir : rendu « PS2 propre ». On quitte le PS1 sans êtr
 ## Décor
 
 - **Structure** : murs en lin d'iOS 5, lambris de noyer jusqu'à 1 m avec cimaise (aussi sur le mur du fond, coupé autour de la porte), parquet, plafond en lattes sombres.
-- **Fenêtres sur un parc** (ciel clair, pelouse, arbres) : une fenêtre en bois à croisillons au milieu de chaque mur, au-dessus des cadres.
+- **Fenêtres sur un parc** (ciel clair, pelouse, arbres) : une fenêtre en bois à croisillons au milieu de chaque mur, haute (2,75 → 3,65 m), au-dessus des cadres.
 - **Cadres** : cuir surpiqué (deux surpiqûres crème), filet de laiton autour de la toile.
 - **Cartels sur iPad** : à droite de chaque tableau, à 50 cm du mur, un iPad (48 × 37 cm, deux fois la taille réelle) incliné sur un trépied en laiton, comme dans les musées connectés de 2012. Écran en interface flat iOS 7 (le seul rappel du flat dans la scène) : barre d'état, pastille d'accent, titre, année, QR code décoratif. C'est du décor : l'écran ne dépend pas de l'obtention de la carte. (Essayés puis abandonnés : écran de verrouillage tant que la carte n'est pas obtenue ; un seul iPad d'accueil à l'entrée.)
 - **Mobilier** : un tapis de feutre vert au sol, surpiqué, au milieu du couloir (clin d'œil à Game Center). Banquette en cuir capitonné essayée puis retirée.
@@ -48,7 +48,7 @@ Deuxième marche du couloir : rendu « PS2 propre ». On quitte le PS1 sans êtr
 
 ## Placement des cartes
 
-Couloir allongé à 16 m. On ne dépasse pas `z 0.85` pour laisser la porte et la webcam dégagées. Proposition, à reprendre à l'étape `cartes` :
+Couloir allongé à 16 m. On ne dépasse pas `z 0.85` pour laisser la porte et la webcam dégagées. Chaque carte occupe ~2,45 m de mur avec son iPad sur trépied (à droite du cadre) : sur un même mur, au moins `0.35` d'écart (~3 m). Fenêtres remontées (2,75 → 3,65 m) pour ne pas toucher les cadres du milieu. Détail dans `placement.json`.
 
 | Cartes | Disposition |
 |---|---|
@@ -56,7 +56,7 @@ Couloir allongé à 16 m. On ne dépasse pas `z 0.85` pour laisser la porte et l
 | 2 | décalées (gauche `z 0.25`, droite `z 0.7`) |
 | 3 | paire face à face (`z 0.2`), la 3ᵉ à gauche (`z 0.7`) |
 | 4 | deux paires face à face (`z 0.2` et `z 0.7`) |
-| 5 | paires à `z 0.15` et `z 0.55`, la 5ᵉ à gauche vers le fond (`z 0.85`) |
+| 5 | paires à `z 0.15` et `z 0.5`, la 5ᵉ à gauche vers le fond (`z 0.85`) |
 | 6 | trois paires face à face (`z 0.15`, `0.5` et `0.85`) |
 
 ## Transition d'entrée
@@ -82,5 +82,5 @@ Images à trouver et à déposer dans `moodboard/` (puis à renommer et à lége
 - [x] eclairage
 - [x] decor
 - [x] cadres
-- [ ] cartes
+- [x] cartes
 - [ ] transition
