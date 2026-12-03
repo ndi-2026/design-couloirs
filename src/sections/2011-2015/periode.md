@@ -41,7 +41,7 @@ Deuxième marche du couloir : rendu « PS2 propre ». On quitte le PS1 sans êtr
 - **Structure** : murs en lin d'iOS 5, lambris de noyer jusqu'à 1 m avec cimaise (aussi sur le mur du fond, coupé autour de la porte), parquet, plafond en lattes sombres.
 - **Fenêtres sur un parc** (ciel clair, pelouse, arbres) : une fenêtre en bois à croisillons au milieu de chaque mur, au-dessus des cadres.
 - **Cartels sur iPad** : à côté de chaque tableau, un iPad sur pied (ou fixé au mur) avec le titre, l'année et un QR code, comme dans les musées connectés de 2012. Il est dessiné dans le `Cadre` de la scène. À trancher : écran en interface flat iOS 7 (le seul rappel du flat dans la scène) ou skeuo.
-- **Mobilier** : une banquette de musée en cuir capitonné, un tapis de feutre vert au sol (clin d'œil à Game Center).
+- **Mobilier** : un tapis de feutre vert au sol, surpiqué, au milieu du couloir (clin d'œil à Game Center). Banquette en cuir capitonné essayée puis retirée.
 - **La webcam** : petit boîtier noir au plafond, dans un coin près de la porte, voyant vert qui clignote lentement. Elle ne bouge pas : ce sont les yeux de 2041 qui suivront la caméra, ici ce n'est qu'une amorce.
 - Animations : uniquement le voyant de la webcam. La scène reste calme.
 
@@ -79,7 +79,7 @@ Images à trouver et à déposer dans `moodboard/` (puis à renommer et à lége
 - [x] ambiance
 - [x] structure
 - [x] eclairage
-- [ ] decor
+- [x] decor
 - [ ] cadres
 - [ ] cartes
 - [ ] transition

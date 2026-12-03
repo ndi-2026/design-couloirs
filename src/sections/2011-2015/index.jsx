@@ -1,10 +1,10 @@
 // 2011–2015 : brief dans periode.md.
 // Rendu « PS2 propre » : résolution moyenne, textures lissées, pas de tremblement des sommets.
 // Décor skeuomorphe sur tout le couloir : lin d'iOS 5, lambris de noyer, parquet, fenêtres en bois sur un parc.
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { useThree } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { textureCanvas, useJetable } from '../../moteur/outils';
 
 // Palette du brief.
@@ -18,6 +18,8 @@ const SKEUO = {
   plafondFonce: '#2e2016',
   cuir: '#8b5a3c',
   laiton: '#b08d57',
+  feutre: '#2e5e3a',
+  surpiqure: '#e8d5b0',
 };
 
 const style = {
@@ -326,6 +328,71 @@ function Eclairage({ dims, style: s }) {
   );
 }
 
+/* ------------------------------------------------------------------ décor */
+
+// Feutre vert de Game Center : grain fin, bord surpiqué.
+function feutre(g, w, h) {
+  const alea = generateur(17);
+  g.fillStyle = SKEUO.feutre; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 2500; i++) {
+    g.fillStyle = `rgba(${alea() > 0.5 ? '255,255,255' : '0,0,0'},${0.03 + alea() * 0.05})`;
+    g.fillRect(alea() * w, alea() * h, 1, 1);
+  }
+  g.strokeStyle = SKEUO.surpiqure; g.lineWidth = 1.5; g.setLineDash([6, 4]);
+  g.strokeRect(8, 8, w - 16, h - 16);
+}
+
+function Tapis() {
+  const tex = useJetable(() => textureCanvas(256, 512, feutre), []);
+  return (
+    <mesh position-y={0.006} rotation-x={-Math.PI / 2}>
+      <planeGeometry args={[1.8, 3.6]} />
+      <meshStandardMaterial map={tex} roughness={1} />
+    </mesh>
+  );
+}
+
+// Webcam au plafond, dans le coin droit près de la porte, tournée vers le couloir.
+// Le voyant vert s'allume brièvement toutes les 3 s : quelqu'un regarde déjà.
+function Webcam({ dims }) {
+  const { largeur: W, hauteur: H, longueur: L } = dims;
+  const voyant = useRef();
+  useFrame(({ clock }) => {
+    if (voyant.current) voyant.current.emissiveIntensity = clock.elapsedTime % 3 < 0.35 ? 3 : 0.15;
+  });
+  return (
+    <group position={[W / 2 - 0.25, H - 0.12, -L / 2 + 0.35]} rotation={[0.35, -0.4, 0, 'YXZ']}>
+      {/* Support fixé au plafond. */}
+      <mesh position-y={0.07}>
+        <cylinderGeometry args={[0.012, 0.012, 0.12, 6]} />
+        <meshStandardMaterial color="#111" />
+      </mesh>
+      <mesh>
+        <boxGeometry args={[0.12, 0.07, 0.07]} />
+        <meshStandardMaterial color="#141414" roughness={0.35} />
+      </mesh>
+      {/* Objectif. */}
+      <mesh position-z={0.04} rotation-x={Math.PI / 2}>
+        <cylinderGeometry args={[0.022, 0.022, 0.012, 16]} />
+        <meshStandardMaterial color="#05070a" metalness={0.8} roughness={0.15} />
+      </mesh>
+      <mesh position={[0.042, 0.018, 0.036]}>
+        <sphereGeometry args={[0.006, 8, 6]} />
+        <meshStandardMaterial ref={voyant} color="#1f5e2c" emissive="#3dff6a" emissiveIntensity={0.15} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+}
+
+function Decor({ dims }) {
+  return (
+    <>
+      <Tapis />
+      <Webcam dims={dims} />
+    </>
+  );
+}
+
 /* ------------------------------------------------------------------ filtre Instagram */
 
 // Filtre façon Instagram 2011 (Valencia / Earlybird) : chaleur, sépia léger, noirs délavés, vignettage.
@@ -362,4 +429,4 @@ function PostEffets() {
   return null;
 }
 
-export default { style, Murs, Sol, Plafond, Eclairage, PostEffets };
+export default { style, Murs, Sol, Plafond, Eclairage, Decor, PostEffets };
