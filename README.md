@@ -9,25 +9,32 @@ npm install
 npm run dev          # http://localhost:5174
 ```
 
-Ouvrir directement une section : `http://localhost:5174/?section=2031-2035` (ou le menu « Aller à » en haut à droite).
+Ouvrir directement une section : `http://localhost:5174/?section=2031-2035` (ou le menu de dev en haut à droite).
 Clavier : ↑ section suivante, ↓ section précédente, Échap quitte la vue 2D.
+Procédure pour designer une scène (brief, `/scene`, étapes) : [`WORKFLOW.md`](WORKFLOW.md).
 
 ## Organisation
 
 ```
 src/
   moteur/                 infrastructure commune : on y touche peu, et à plusieurs on se prévient
-    Couloir.jsx           assemble une section, place les cadres d'après les données, gère les clics
+    Couloir.jsx           assemble une section, place les cadres, gère les clics
+    placement.js          range les cartes dans les emplacements (placement.json ou défauts)
     Camera.jsx            caméra point and click + résolution de rendu par section
     defauts.jsx           version par défaut de chaque morceau (murs, sol, cadre, porte, transition…)
     outils.js             aides réutilisables : textures canvas, pixelisation, effet PS1…
-    Interface.jsx         HTML par-dessus la scène : bandeau, vue 2D, sélecteur de section
+    Interface.jsx         HTML par-dessus la scène : bandeau, vue 2D, menu de dev
+    dev.js                outils de dev : cartes de test, réglages dans l'URL
     store.js              état partagé (Zustand)
     sections.js           registre automatique des sections
   sections/
-    2006-2010/index.jsx   ← une section = un dossier ; chacun travaille dans les siens
+    2006-2010/            ← une section = un dossier ; chacun travaille dans les siens
+      periode.md          brief : la période et comment la représenter
+      moodboard/          images d'inspiration (jamais importées par le code)
+      index.jsx           le design de la scène
+      placement.json      où vont les cartes (facultatif)
     ...
-  data/musee.json         œuvres (provisoires) : le nombre par section est libre
+  donnees/                couche d'accès aux cartes (source locale ou API)
 ```
 
 **Ajouter ou renommer une section = créer un dossier `src/sections/AAAA-AAAA/`.** Le moteur les découvre seul, triées par année : personne n'a de fichier central à modifier.
@@ -87,9 +94,46 @@ Voir `Transition` dans `moteur/defauts.jsx` (fondu au noir + année qui défile)
 
 ### Exemples
 
-- **`2006-2010`** : style PS1 complet (résolution basse, textures 32 px, tremblement, brouillard, plantes low poly, cadre par défaut réutilisé avec texture pixelisée).
+- **`2006-2010`** : style PS1 complet (résolution basse, textures 32 px, tremblement, brouillard, plantes low poly, cadre par défaut réutilisé avec texture pixelisée) et `placement.json` de 1 à 6 cartes.
 - **`2041-2046`** : dystopie (métal, néons rouges qui pulsent, yeux de surveillance qui suivent la caméra, cadre personnalisé).
 - Les 6 autres ne changent que quelques couleurs et la résolution : **à designer**.
+
+## Placement des cartes (`placement.json`)
+
+C'est la scène qui décide où vont ses cartes, pas les cartes. Une période peut avoir **de 1 à 6 cartes** ; la scène prévoit une disposition pour chaque nombre dans `src/sections/AAAA-AAAA/placement.json` :
+
+```json
+{
+  "2": [ { "mur": "gauche", "z": 0.25 }, { "mur": "droite", "z": 0.25 } ],
+  "3": [ { "mur": "gauche", "z": 0.15 }, { "mur": "droite", "z": 0.15 }, { "mur": "gauche", "z": 0.6 } ]
+}
+```
+
+- `mur` : `"gauche"` ou `"droite"`.
+- `z` : de `0` (début de la zone d'exposition, côté entrée) à `1` (fin, côté porte). La zone exclut 4,5 m après le point de vue de départ et 3 m devant la porte.
+- Les cartes sont rangées dans les emplacements **par année, puis par id** : l'entrée n°1 reçoit la carte la plus ancienne.
+- Facultatif : sans fichier, ou sans entrée pour le nombre de cartes reçu, les dispositions par défaut de `moteur/placement.js` s'appliquent. Une entrée invalide est ignorée avec un avertissement ; au-delà de 6 cartes, disposition automatique.
+- Les champs `mur` / `position` des cartes sont ignorés.
+- Avec 5 ou 6 cartes, penser à allonger le couloir (`style.longueur`), sinon la première paire est collée au point de vue de départ. Exemple : `2006-2010` (16 m).
+
+## Outils de dev
+
+Menu en haut à droite, réglages conservés dans l'URL :
+
+| Réglage | URL | Effet |
+|---|---|---|
+| Section | `?section=2016-2020` | aller à une section |
+| Cartes | `?cartes=3` | remplace les vraies cartes par 1 à 6 cartes de test (« Emplacement 1 »…) |
+| Emplacements | `?emplacements=1` | contour filaire + étiquette `#n · mur · z` sur chaque cadre ; `#n` = n° de l'entrée dans `placement.json` |
+
+Pour régler un placement : `?section=2016-2020&cartes=4&emplacements=1`, modifier `placement.json`, la page se recharge seule.
+
+## Source des cartes (`src/donnees/`)
+
+Le moteur ne lit jamais les cartes directement : il appelle `chargerCartes()` de `src/donnees/index.js`.
+- Par défaut, source **locale** : `src/donnees/cartes-locales.json` (cartes factices).
+- Pour l'API de l'équipe contenu : `.env.local` avec `VITE_SOURCE_CARTES=api` et `VITE_CARTES_API_URL=…` (modèle : `.env.example`).
+- Si le format de l'API change, seul `src/donnees/normaliser.js` est à adapter.
 
 ## Travailler à plusieurs
 
@@ -100,4 +144,4 @@ Voir `Transition` dans `moteur/defauts.jsx` (fondu au noir + année qui défile)
 
 ## Report dans le projet final (ndi-2026)
 
-Mêmes versions de React et Vite que `ndi-2026/client`. À la fin : copier `src/moteur/`, `src/sections/` et ajouter les dépendances `three`, `@react-three/fiber`, `@react-three/drei`, `zustand`. Le contenu de `data/musee.json` suit le format de la spec (§6).
+Mêmes versions de React et Vite que `ndi-2026/client`. À la fin : copier `src/moteur/`, `src/sections/`, `src/donnees/` et ajouter les dépendances `three`, `@react-three/fiber`, `@react-three/drei`, `zustand`.
