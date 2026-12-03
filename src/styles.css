@@ -20,9 +20,10 @@ body { background: #000; color: var(--encre); font-family: Georgia, 'Times New R
 .sur-titre { font: 600 11px/1 system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
 .bandeau h1 { margin: 6px 0 0; font-size: 26px; font-weight: normal; }
 
-.selecteur-dev { position: fixed; top: 16px; right: 16px; display: flex; gap: 8px; align-items: center;
+.outils-dev { position: fixed; top: 16px; right: 16px; display: flex; flex-direction: column; gap: 6px; align-items: stretch;
   font: 12px system-ui, sans-serif; color: var(--discret); background: rgba(0,0,0,.5); padding: 6px 10px; border-radius: 8px; }
-.selecteur-dev select { font: inherit; background: #1b1714; color: var(--encre); border: 1px solid #4a4036; border-radius: 4px; padding: 2px 4px; }
+.outils-dev label { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.outils-dev select { font: inherit; background: #1b1714; color: var(--encre); border: 1px solid #4a4036; border-radius: 4px; padding: 2px 4px; }
 
 .aide { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); margin: 0; font: 13px system-ui, sans-serif;
   color: var(--discret); background: rgba(0,0,0,.55); padding: 8px 16px; border-radius: 999px; pointer-events: none;

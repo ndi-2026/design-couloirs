@@ -20,7 +20,7 @@ Dans `src/sections/AAAA-AAAA/` :
   ## Rendu technique visé    niveau rétro → moderne (résolution, textures, éclairage, matériaux)
   ## Palette                 couleurs en hex
   ## Décor                   objets, ambiance, animations
-  ## Placement des cartes    où vont les cartes quand il y en a 2, 3 ou 4
+  ## Placement des cartes    où vont les cartes quand il y en a de 1 à 6
   ## Transition d'entrée
   ## Moodboard               une ligne par image : `fichier.jpg` — ce qu'on en retient
   ## État                    checklist des étapes (cochée au fur et à mesure)
@@ -48,7 +48,7 @@ Les étapes, dans l'ordre :
 3. `eclairage` : lumières
 4. `decor` : objets et animations
 5. `cadres` : apparence des tableaux
-6. `cartes` : placement des cartes (2, 3 et 4)
+6. `cartes` : placement des cartes, de 1 à 6 (fichier `placement.json`)
 7. `transition` : transition d'entrée dans la scène
 
 Tu n'es pas satisfait ? Tu le dis simplement (« plus sombre », « les néons trop forts »…) : Claude retouche la même étape tant que tu n'as pas validé.

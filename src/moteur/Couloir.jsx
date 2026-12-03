@@ -1,9 +1,11 @@
-// Assemble une section : structure, cadres placés d'après les données, porte, marqueur de retour.
+// Assemble une section : structure, cadres placés selon placement.json (voir placement.js), porte, marqueur de retour.
 // Le moteur gère le placement et les clics ; la section ne fait que le rendu de chaque morceau.
 import { useLayoutEffect, useMemo, useState } from 'react';
 import { useMusee } from './store';
-import { SECTIONS, dimensions, oeuvresDe } from './sections';
-import { useTextureOeuvre } from './outils';
+import { SECTIONS, dimensions } from './sections';
+import { placerCartes } from './placement';
+import { texteTexture, useJetable, useTextureOeuvre } from './outils';
+import { cartesFactices } from './dev';
 
 const HAUTEUR_YEUX = 1.7;
 
@@ -21,7 +23,24 @@ function useSurvol(actif = true) {
   }];
 }
 
-function Emplacement({ oeuvre, cote, z, dims, section }) {
+// Repère de dev : contour filaire du cadre et étiquette « #n · mur · z » (ne capte pas les clics).
+function Repere({ texte }) {
+  const tex = useJetable(() => texteTexture(texte, { couleur: '#00e5ff', fond: 'rgba(0,0,0,.75)' }), [texte]);
+  return (
+    <group raycast={() => null}>
+      <mesh raycast={() => null}>
+        <boxGeometry args={[1.95, 1.55, 0.12]} />
+        <meshBasicMaterial color="#00e5ff" wireframe toneMapped={false} />
+      </mesh>
+      <mesh position={[0, 1, 0.07]} raycast={() => null}>
+        <planeGeometry args={[1.6, 0.3]} />
+        <meshBasicMaterial map={tex} transparent toneMapped={false} depthTest={false} />
+      </mesh>
+    </group>
+  );
+}
+
+function Emplacement({ oeuvre, cote, z, dims, section, repere }) {
   const [survol, survolProps] = useSurvol();
   const texture = useTextureOeuvre(oeuvre);
   const x = cote * (dims.largeur / 2 - 0.06);         // cote : -1 gauche, +1 droite
@@ -36,6 +55,7 @@ function Emplacement({ oeuvre, cote, z, dims, section }) {
       onClick={(e) => { e.stopPropagation(); useMusee.getState().ouvrirOeuvre(oeuvre, vue); }}
     >
       <Cadre oeuvre={oeuvre} texture={texture} survol={survol} style={section.style} section={section} />
+      {repere && <Repere texte={repere} />}
     </group>
   );
 }
@@ -43,8 +63,15 @@ function Emplacement({ oeuvre, cote, z, dims, section }) {
 export default function Couloir({ section }) {
   const index = SECTIONS.indexOf(section);
   const catalogue = useMusee((s) => s.catalogue);
-  const oeuvres = useMemo(() => oeuvresDe(section.id, catalogue), [section.id, catalogue]);
-  const dims = useMemo(() => dimensions(oeuvres, section.style), [oeuvres, section.style]);
+  const cartesTest = useMusee((s) => s.cartesTest);
+  const emplacementsVisibles = useMusee((s) => s.emplacementsVisibles);
+  const emplacements = useMemo(() => {
+    const cartes = cartesTest
+      ? cartesFactices(section, cartesTest)
+      : catalogue.filter((c) => c.sectionId === section.id);
+    return placerCartes(section.id, cartes);
+  }, [section, catalogue, cartesTest]);
+  const dims = useMemo(() => dimensions(section.style), [section.style]);
   const L = dims.longueur;
 
   // Point de vue de départ, posé sans animation à l'arrivée dans la section.
@@ -59,11 +86,6 @@ export default function Couloir({ section }) {
   const { Murs, Sol, Plafond, Eclairage, Decor, Porte, MarqueurRetour, PostEffets } = section;
   const p = { dims, style: section.style, section };
 
-  const emplacements = [
-    ...oeuvres.gauche.map((o, i) => ({ oeuvre: o, cote: -1, i })),
-    ...oeuvres.droite.map((o, i) => ({ oeuvre: o, cote: 1, i })),
-  ];
-
   return (
     <>
       <color attach="background" args={[section.style.couleurFond]} />
@@ -73,9 +95,10 @@ export default function Couloir({ section }) {
       <Eclairage {...p} />
       {Decor && <Decor {...p} />}
 
-      {emplacements.map(({ oeuvre, cote, i }) => (
-        <Emplacement key={oeuvre.id} oeuvre={oeuvre} cote={cote} dims={dims} section={section}
-          z={L / 2 - dims.margeEntree - (i + 0.5) * section.style.espacement} />
+      {emplacements.map(({ carte, mur, z }, i) => (
+        <Emplacement key={carte.id} oeuvre={carte} cote={mur === 'gauche' ? -1 : 1} dims={dims} section={section}
+          z={L / 2 - dims.margeEntree - z * (L - dims.margeEntree - dims.margeFond)}
+          repere={emplacementsVisibles ? `#${i + 1} · ${mur} · z ${z}` : null} />
       ))}
 
       <group position={[0, 0, -L / 2 + 0.02]} {...porteProps}
