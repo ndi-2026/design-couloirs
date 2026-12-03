@@ -34,13 +34,14 @@ Deuxième marche du couloir : rendu « PS2 propre ». On quitte le PS1 sans êtr
 | Plafond | lattes `#3b2a1e` / `#2e2016` |
 | Cadres | cuir `#8b5a3c`, surpiqûre `#e8d5b0` |
 | Accents | feutre vert `#2e5e3a`, laiton `#b08d57` |
-| Flat iOS 7 (si on le garde, voir Décor) | `#007aff` `#ff3b30` `#4cd964` `#ffcc00` `#5ac8fa` `#ff9500` |
+| Flat iOS 7 (écran des cartels iPad) | `#007aff` `#ff3b30` `#4cd964` `#ffcc00` `#5ac8fa` `#ff9500` |
 
 ## Décor
 
 - **Structure** : murs en lin d'iOS 5, lambris de noyer jusqu'à 1 m avec cimaise (aussi sur le mur du fond, coupé autour de la porte), parquet, plafond en lattes sombres.
 - **Fenêtres sur un parc** (ciel clair, pelouse, arbres) : une fenêtre en bois à croisillons au milieu de chaque mur, au-dessus des cadres.
-- **Cartels sur iPad** : à côté de chaque tableau, un iPad sur pied (ou fixé au mur) avec le titre, l'année et un QR code, comme dans les musées connectés de 2012. Il est dessiné dans le `Cadre` de la scène. À trancher : écran en interface flat iOS 7 (le seul rappel du flat dans la scène) ou skeuo.
+- **Cadres** : cuir surpiqué (deux surpiqûres crème), filet de laiton autour de la toile.
+- **Cartels sur iPad** : à droite de chaque tableau, à 50 cm du mur, un iPad (48 × 37 cm, deux fois la taille réelle) incliné sur un trépied en laiton, comme dans les musées connectés de 2012. Écran en interface flat iOS 7 (le seul rappel du flat dans la scène) : barre d'état, pastille d'accent, titre, année, QR code décoratif. C'est du décor : l'écran ne dépend pas de l'obtention de la carte. (Essayés puis abandonnés : écran de verrouillage tant que la carte n'est pas obtenue ; un seul iPad d'accueil à l'entrée.)
 - **Mobilier** : un tapis de feutre vert au sol, surpiqué, au milieu du couloir (clin d'œil à Game Center). Banquette en cuir capitonné essayée puis retirée.
 - **La webcam** : petit boîtier noir au plafond, dans un coin près de la porte, voyant vert qui clignote lentement. Elle ne bouge pas : ce sont les yeux de 2041 qui suivront la caméra, ici ce n'est qu'une amorce.
 - Animations : uniquement le voyant de la webcam. La scène reste calme.
@@ -80,6 +81,6 @@ Images à trouver et à déposer dans `moodboard/` (puis à renommer et à lége
 - [x] structure
 - [x] eclairage
 - [x] decor
-- [ ] cadres
+- [x] cadres
 - [ ] cartes
 - [ ] transition

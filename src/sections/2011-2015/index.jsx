@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { useFrame, useThree } from '@react-three/fiber';
+import { RoundedBox } from '@react-three/drei';
 import { textureCanvas, useJetable } from '../../moteur/outils';
 
 // Palette du brief.
@@ -22,11 +23,15 @@ const SKEUO = {
   surpiqure: '#e8d5b0',
 };
 
+
+// Couleurs d'accent d'iOS 7 : seulement sur l'écran des cartels iPad.
+const ACCENTS_IOS7 = ['#007aff', '#ff3b30', '#4cd964', '#ffcc00', '#5ac8fa', '#ff9500'];
+
 const style = {
   resolution: 0.5,
   longueur: 16,          // jusqu'à 6 cartes sans serrer
   couleurFond: '#1e1712', // couloir fermé : le fond ne se voit pas ; pas de brouillard (pas d'effet laiteux)
-  couleurCadre: SKEUO.cuir, // provisoire, en attendant l'étape « cadres »
+  couleurCadre: SKEUO.cuir,
 };
 
 /* ------------------------------------------------------------------ textures (canvas, lissées) */
@@ -393,6 +398,172 @@ function Decor({ dims }) {
   );
 }
 
+/* ------------------------------------------------------------------ cadres */
+
+// Cadre en cuir surpiqué (iOS 6), filet de laiton, image de l'œuvre au centre.
+// À droite, un iPad sur trépied sert de cartel en interface flat iOS 7 (titre, année, QR code).
+// C'est du décor : il ne dépend pas de l'obtention de la carte.
+
+// Face avant du cadre : cuir grainé, deux surpiqûres crème (bord extérieur et bord de la toile).
+function cuirSurpique(g, w, h) {
+  const alea = generateur(23);
+  g.fillStyle = SKEUO.cuir; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 4000; i++) {
+    g.fillStyle = `rgba(${alea() > 0.5 ? '255,220,190' : '40,18,6'},${0.04 + alea() * 0.06})`;
+    g.fillRect(alea() * w, alea() * h, 2, 2);
+  }
+  g.strokeStyle = SKEUO.surpiqure; g.lineWidth = 2; g.setLineDash([7, 5]);
+  // Le cadre fait 1,84 × 1,44 m pour 512 × 400 px ; la toile (1,6 × 1,2 m) commence à 0,12 m du bord.
+  const px = w / 1.84;
+  g.strokeRect(0.035 * px, 0.035 * px, w - 0.07 * px, h - 0.07 * px);
+  g.strokeRect(0.095 * px, 0.095 * px, w - 0.19 * px, h - 0.19 * px);
+}
+
+function Cadre({ oeuvre, texture, survol, style: st }) {
+  const texCuir = useJetable(() => textureCanvas(512, 400, cuirSurpique), []);
+  const matCuir = useJetable(() => new THREE.MeshStandardMaterial({ map: texCuir, roughness: 0.55 }), [texCuir]);
+  useEffect(() => { matCuir.emissive.set(survol ? '#5a3f12' : '#000000'); }, [matCuir, survol]);
+  return (
+    <group>
+      <mesh material={matCuir}>
+        <boxGeometry args={[1.84, 1.44, 0.08]} />
+      </mesh>
+      {/* Filet de laiton autour de la toile. */}
+      <mesh position-z={0.042}>
+        <boxGeometry args={[1.64, 1.24, 0.006]} />
+        <meshStandardMaterial color={SKEUO.laiton} metalness={0.6} roughness={0.35} />
+      </mesh>
+      <mesh position-z={0.046}>
+        <planeGeometry args={[1.6, 1.2]} />
+        <meshStandardMaterial map={texture} emissive="#ffffff" emissiveMap={texture} emissiveIntensity={0.3} roughness={0.85} />
+      </mesh>
+      {/* Cartel sur trépied : à droite du cadre, à 50 cm du mur, posé au sol (le cadre est centré à hauteurCadres). */}
+      <group position={[1.25, -(st?.hauteurCadres ?? 1.8), 0.5]}>
+        <CartelIPad oeuvre={oeuvre} />
+      </group>
+    </group>
+  );
+}
+
+/* ------------------------------------------------------------------ cartels iPad */
+
+// Coupe un titre en lignes qui tiennent dans la largeur.
+function lignes(g, texte, largeurMax) {
+  const res = [];
+  let ligne = '';
+  for (const mot of texte.split(' ')) {
+    const essai = ligne ? `${ligne} ${mot}` : mot;
+    if (g.measureText(essai).width > largeurMax && ligne) { res.push(ligne); ligne = mot; } else ligne = essai;
+  }
+  if (ligne) res.push(ligne);
+  return res;
+}
+
+// QR code décoratif, stable pour une même carte (graine = id).
+function qr(g, x, y, taille, graine) {
+  const n = 21, c = taille / n, alea = generateur(1000 + graine * 97);
+  g.fillStyle = '#ffffff'; g.fillRect(x - c, y - c, taille + 2 * c, taille + 2 * c);
+  g.fillStyle = '#111111';
+  const repere = (i, j) => (i < 7 && j < 7) || (i >= n - 7 && j < 7) || (i < 7 && j >= n - 7);
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (!repere(i, j) && alea() > 0.5) g.fillRect(x + i * c, y + j * c, c, c);
+  for (const [i, j] of [[0, 0], [n - 7, 0], [0, n - 7]]) {
+    g.fillRect(x + i * c, y + j * c, 7 * c, 7 * c);
+    g.fillStyle = '#ffffff'; g.fillRect(x + (i + 1) * c, y + (j + 1) * c, 5 * c, 5 * c);
+    g.fillStyle = '#111111'; g.fillRect(x + (i + 2) * c, y + (j + 2) * c, 3 * c, 3 * c);
+  }
+}
+
+// Écran du cartel, façon iOS 7 : fond blanc, barre d'état, pastille d'accent, titre fin, année, QR code.
+const ecranCartel = (oeuvre) => (g, w, h) => {
+  const accent = ACCENTS_IOS7[Math.abs(Number(oeuvre.id) || 0) % ACCENTS_IOS7.length];
+  const police = '"Helvetica Neue", Helvetica, Arial, sans-serif';
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+  // Barre d'état.
+  g.fillStyle = '#111111'; g.font = `500 18px ${police}`; g.textBaseline = 'middle';
+  g.textAlign = 'center'; g.fillText('9:41', w / 2, 18);
+  g.textAlign = 'right'; g.fillText('100 %', w - 52, 18);
+  g.strokeStyle = '#111111'; g.lineWidth = 1.5; g.strokeRect(w - 46, 11, 30, 14);
+  g.fillRect(w - 44, 13, 26, 10); g.fillRect(w - 15, 15, 3, 6);
+  g.textAlign = 'left'; g.fillText('●●●●● Musée', 16, 18);
+  // Pastille et titre.
+  g.fillStyle = accent; g.beginPath(); g.arc(40, 78, 10, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#111111'; g.font = `300 46px ${police}`; g.textBaseline = 'alphabetic';
+  const ls = lignes(g, oeuvre.titre ?? '', w - 210).slice(0, 3);
+  ls.forEach((l, i) => g.fillText(l, 30, 150 + i * 52));
+  g.fillStyle = '#8e8e93'; g.font = `400 30px ${police}`;
+  g.fillText(String(oeuvre.annee ?? ''), 30, 150 + ls.length * 52 + 14);
+  // Fine ligne d'accent en bas, QR code à droite.
+  g.fillStyle = accent; g.fillRect(30, h - 34, 120, 4);
+  qr(g, w - 160, h - 172, 126, Number(oeuvre.id) || 0);
+};
+
+function CartelIPad({ oeuvre }) {
+  const tex = useJetable(() => textureCanvas(512, 384, ecranCartel(oeuvre)), [oeuvre.id, oeuvre.titre, oeuvre.annee]);
+  return <Trepied><IPad texture={tex} /></Trepied>;
+}
+
+// Tige cylindrique entre deux points (pieds du trépied).
+function Tige({ de, a, rayon = 0.012, materiau }) {
+  const { position, quaternion, longueur } = useMemo(() => {
+    const A = new THREE.Vector3(...de), B = new THREE.Vector3(...a);
+    const dir = B.clone().sub(A);
+    const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+    return { position: A.add(B).multiplyScalar(0.5), quaternion: q, longueur: dir.length() };
+  }, [de[0], de[1], de[2], a[0], a[1], a[2]]); // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <mesh position={position} quaternion={quaternion} material={materiau}>
+      <cylinderGeometry args={[rayon, rayon, longueur, 8]} />
+    </mesh>
+  );
+}
+
+// iPad horizontal de 48 × 37 cm (deux fois la taille réelle, pour qu'il se lise), écran 40 × 30 cm.
+function IPad({ texture }) {
+  return (
+    <group>
+      <RoundedBox args={[0.48, 0.37, 0.02]} radius={0.008} smoothness={3}>
+        <meshStandardMaterial color="#141414" roughness={0.3} />
+      </RoundedBox>
+      <mesh position-z={0.0105}>
+        <planeGeometry args={[0.4, 0.3]} />
+        <meshBasicMaterial map={texture} toneMapped={false} />
+      </mesh>
+      {/* Bouton home, à droite en position horizontale. */}
+      <mesh position={[0.22, 0, 0.0105]}>
+        <ringGeometry args={[0.009, 0.012, 16]} />
+        <meshBasicMaterial color="#3a3a3a" />
+      </mesh>
+    </group>
+  );
+}
+
+// Trépied en laiton posé au sol (y = 0), l'iPad incliné vers le visiteur à 1,15 m.
+const HAUT_IPAD = 1.15;
+function Trepied({ children }) {
+  const laiton = useJetable(() => new THREE.MeshStandardMaterial({ color: SKEUO.laiton, metalness: 0.7, roughness: 0.35 }), []);
+  const noir = useJetable(() => new THREE.MeshStandardMaterial({ color: '#1a1a1a', roughness: 0.4 }), []);
+  const yRotule = HAUT_IPAD - 0.24, yMoyeu = 0.55, r = 0.28;
+  return (
+    <group>
+      <Tige de={[0, yMoyeu, 0]} a={[0, yRotule, 0]} rayon={0.014} materiau={laiton} />
+      <mesh position-y={yMoyeu} material={noir}><cylinderGeometry args={[0.03, 0.03, 0.06, 12]} /></mesh>
+      <mesh position-y={yRotule} material={noir}><sphereGeometry args={[0.025, 12, 8]} /></mesh>
+      {[Math.PI, Math.PI / 3, -Math.PI / 3].map((ang) => (
+        <group key={ang}>
+          <Tige de={[0, yMoyeu, 0]} a={[r * Math.sin(ang), 0.015, r * Math.cos(ang)]} materiau={laiton} />
+          <mesh position={[r * Math.sin(ang), 0.008, r * Math.cos(ang)]} material={noir}>
+            <cylinderGeometry args={[0.018, 0.018, 0.016, 8]} />
+          </mesh>
+        </group>
+      ))}
+      <group position-y={HAUT_IPAD} rotation-x={-0.4}>
+        <mesh position-z={-0.02} material={noir}><boxGeometry args={[0.12, 0.08, 0.02]} /></mesh>
+        {children}
+      </group>
+    </group>
+  );
+}
+
 /* ------------------------------------------------------------------ filtre Instagram */
 
 // Filtre façon Instagram 2011 (Valencia / Earlybird) : chaleur, sépia léger, noirs délavés, vignettage.
@@ -429,4 +600,4 @@ function PostEffets() {
   return null;
 }
 
-export default { style, Murs, Sol, Plafond, Eclairage, Decor, PostEffets };
+export default { style, Murs, Sol, Plafond, Eclairage, Decor, Cadre, PostEffets };
