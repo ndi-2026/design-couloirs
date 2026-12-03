@@ -6,6 +6,36 @@ import { urlImage } from './outils';
 
 const RARETES = { commune: 'Commune', rare: 'Rare', epique: 'Épique', legendaire: 'Légendaire' };
 
+function OutilsDev({ index, sauterA }) {
+  const cartesTest = useMusee((s) => s.cartesTest);
+  const setCartesTest = useMusee((s) => s.setCartesTest);
+  const emplacementsVisibles = useMusee((s) => s.emplacementsVisibles);
+  const setEmplacementsVisibles = useMusee((s) => s.setEmplacementsVisibles);
+  return (
+    <div className="outils-dev">
+      <label>
+        <span>Section</span>
+        <select value={index} onChange={(e) => sauterA(Number(e.target.value))}>
+          {SECTIONS.map((s, i) => <option key={s.id} value={i}>{s.id}</option>)}
+        </select>
+      </label>
+      <label>
+        <span>Cartes</span>
+        <select value={cartesTest ?? ''} onChange={(e) => setCartesTest(e.target.value ? Number(e.target.value) : null)}>
+          <option value="">Données</option>
+          <option value="2">Test : 2</option>
+          <option value="3">Test : 3</option>
+          <option value="4">Test : 4</option>
+        </select>
+      </label>
+      <label>
+        <input type="checkbox" checked={emplacementsVisibles} onChange={(e) => setEmplacementsVisibles(e.target.checked)} />
+        <span>Emplacements</span>
+      </label>
+    </div>
+  );
+}
+
 export function Bandeau({ section }) {
   const index = SECTIONS.indexOf(section);
   const mode = useMusee((s) => s.mode);
@@ -23,12 +53,7 @@ export function Bandeau({ section }) {
         <h1>{section.debut} – {section.fin}</h1>
       </header>
 
-      <label className="selecteur-dev">
-        <span>Aller à</span>
-        <select value={index} onChange={(e) => sauterA(Number(e.target.value))}>
-          {SECTIONS.map((s, i) => <option key={s.id} value={i}>{s.id}</option>)}
-        </select>
-      </label>
+      <OutilsDev index={index} sauterA={sauterA} />
 
       <p className={'aide' + (mode === 'couloir' ? '' : ' cachee')}>
         Cliquez sur un tableau · Porte au fond ou ↑ : section suivante · Flèche au sol ou ↓ : section précédente

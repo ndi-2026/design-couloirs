@@ -2,6 +2,7 @@
 import { create } from 'zustand';
 import { SECTIONS } from './sections';
 import { chargerCartes } from '../donnees';
+import { majParamUrl, reglagesDevUrl } from './dev';
 
 function indexDepart() {
   const id = new URLSearchParams(location.search).get('section');
@@ -27,6 +28,11 @@ export const useMusee = create((set, get) => ({
   etatCatalogue: 'attente', // 'attente' | 'chargement' | 'pret' | 'erreur'
   erreurCatalogue: null,
   cartesObtenues: [],   // ids des cartes obtenues (vue 2D : description lisible)
+
+  // Outils de dev : cartesTest = 2 | 3 | 4 (cartes factices) ou null (vraies cartes)
+  ...reglagesDevUrl(),
+  setCartesTest: (n) => { majParamUrl('cartes', n); set({ cartesTest: n }); },
+  setEmplacementsVisibles: (v) => { majParamUrl('emplacements', v); set({ emplacementsVisibles: v }); },
 
   chargerCatalogue: async () => {
     if (get().etatCatalogue !== 'attente') return; // un seul chargement
