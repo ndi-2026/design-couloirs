@@ -10,6 +10,7 @@ import { appliquerPS1, pixeliser, textureCanvas, useJetable } from '../../moteur
 
 const style = {
   resolution: 0.3,
+  longueur: 16,          // un peu plus long que le défaut (14 m) : jusqu'à 6 cartes sans serrer
   couleurFond: '#1b1230',
   couleurCadre: '#5b3b1c',
   lumiere: 0.9,
