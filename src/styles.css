@@ -67,3 +67,11 @@ body { background: #000; color: var(--encre); font-family: Georgia, 'Times New R
   .vue2d article { grid-template-columns: 1fr; gap: 16px; }
   .aide { white-space: normal; width: calc(100% - 32px); text-align: center; border-radius: 10px; }
 }
+
+/* ------------------------------------------------------------------ chargement des cartes */
+.etat-cartes { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); margin: 0; font: 13px system-ui, sans-serif;
+  background: rgba(0,0,0,.6); padding: 8px 14px; border-radius: 8px; color: var(--discret); }
+.etat-cartes.erreur { color: #ffb4a8; border: 1px solid #a33; }
+.vue2d figure { margin: 0; }
+.vue2d figcaption { font: 12px system-ui, sans-serif; color: var(--discret); margin-top: 8px; }
+.vue2d a.article { font: 14px system-ui, sans-serif; color: var(--accent); }

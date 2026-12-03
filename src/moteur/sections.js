@@ -1,7 +1,6 @@
 // Registre des sections : découvert automatiquement à partir des dossiers src/sections/AAAA-AAAA/.
 // Ajouter une section = créer un dossier. Personne n'a besoin de modifier ce fichier.
 import { DEFAUTS } from './defauts';
-import musee from '../data/musee.json';
 
 const modules = import.meta.glob('../sections/*/index.jsx', { eager: true });
 
@@ -21,9 +20,9 @@ export const SECTIONS = Object.entries(modules)
   })
   .sort((a, b) => a.debut - b.debut);
 
-/** Œuvres d'une section, séparées par mur et triées par position. */
-export function oeuvresDe(sectionId) {
-  const liste = musee.oeuvres.filter((o) => o.sectionId === sectionId);
+/** Cartes d'une section (parmi toutes les cartes chargées), séparées par mur et triées par position. */
+export function oeuvresDe(sectionId, cartes) {
+  const liste = cartes.filter((o) => o.sectionId === sectionId);
   const tri = (mur) => liste.filter((o) => o.mur === mur).sort((a, b) => a.position - b.position);
   return { gauche: tri('gauche'), droite: tri('droite') };
 }

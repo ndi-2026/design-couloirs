@@ -42,7 +42,8 @@ function Emplacement({ oeuvre, cote, z, dims, section }) {
 
 export default function Couloir({ section }) {
   const index = SECTIONS.indexOf(section);
-  const oeuvres = useMemo(() => oeuvresDe(section.id), [section.id]);
+  const catalogue = useMusee((s) => s.catalogue);
+  const oeuvres = useMemo(() => oeuvresDe(section.id, catalogue), [section.id, catalogue]);
   const dims = useMemo(() => dimensions(oeuvres, section.style), [oeuvres, section.style]);
   const L = dims.longueur;
 

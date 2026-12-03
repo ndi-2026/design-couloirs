@@ -27,6 +27,7 @@ export default function App() {
   const terminer = useMusee((s) => s.terminerTransition);
   const section = SECTIONS[index];
   useClavier();
+  useEffect(() => { useMusee.getState().chargerCatalogue(); }, []);
 
   // La transition jouée est celle de la section dans laquelle on entre.
   const Transition = transition?.vers.Transition;

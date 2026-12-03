@@ -85,7 +85,7 @@ export function imageProvisoire(oeuvre) {
   c.height = 480;
   const g = c.getContext('2d');
   let teinte = 0;
-  for (const ch of oeuvre.id) teinte = (teinte * 31 + ch.charCodeAt(0)) % 360;
+  for (const ch of `${oeuvre.id}${oeuvre.titre}`) teinte = (teinte * 31 + ch.charCodeAt(0)) % 360;
   const fond = g.createLinearGradient(0, 0, 640, 480);
   fond.addColorStop(0, `hsl(${teinte} 45% 38%)`);
   fond.addColorStop(1, `hsl(${(teinte + 60) % 360} 50% 16%)`);
@@ -114,9 +114,17 @@ export function urlImage(oeuvre) {
 /** Texture de l'œuvre pour le cadre 3D. Chaque cadre a sa propre texture : une section peut la modifier. */
 export function useTextureOeuvre(oeuvre) {
   return useJetable(() => {
-    const t = oeuvre.image
-      ? new THREE.TextureLoader().load(oeuvre.image)
-      : new THREE.CanvasTexture(imageProvisoire(oeuvre));
+    const t = new THREE.Texture(imageProvisoire(oeuvre));
+    t.needsUpdate = true;
+    if (oeuvre.image) {
+      // L'image de remplacement reste affichée tant que la vraie n'est pas chargée, ou si elle est introuvable.
+      new THREE.ImageLoader().load(
+        oeuvre.image,
+        (img) => { t.image = img; t.needsUpdate = true; },
+        undefined,
+        () => console.warn(`[cartes] image introuvable pour « ${oeuvre.titre} » : ${oeuvre.image}`),
+      );
+    }
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 8;
     return t;
