@@ -48,7 +48,7 @@ Ramassé vers l'entrée (`placement.json`) pour que tous les posts soient visibl
 
 ## Transition d'entrée
 
-À compléter.
+« Le fil qu'on scrolle » (`transition.jsx`, environ 2,5 s) : un téléphone monte sur un fond rose poudré ; on fait défiler un fil de posts aux couleurs de la palette pendant que l'année défile dans la barre du haut (dégradé orange, rose, violet). Le dernier post s'arrête au centre, le téléphone s'efface et son image devient une fenêtre qui s'agrandit jusqu'au plein écran : on entre dans le couloir comme dans une photo.
 
 ## Moodboard
 
@@ -63,4 +63,4 @@ Aucune image pour l'instant.
 - [x] decor
 - [x] cadres
 - [x] cartes
-- [ ] transition
+- [x] transition

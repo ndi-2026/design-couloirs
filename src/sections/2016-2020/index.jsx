@@ -1,11 +1,12 @@
 // 2016–2020 : « le musée instagrammable ». Pop, lisse, avec un premier malaise.
-// Étapes faites : ambiance, structure, éclairage, décor (decor.jsx), cadres (cadre.jsx).
-// Le reste vient encore du moteur.
+// Étapes faites : ambiance, structure, éclairage, décor (decor.jsx), cadres (cadre.jsx),
+// cartes (placement.json), transition (transition.jsx). Porte et marqueur de retour : moteur.
 import { useMemo } from 'react';
 import * as THREE from 'three';
 import { Cadre } from './cadre';
 import { Decor } from './decor';
 import { hasard } from './likes';
+import { Transition } from './transition';
 import { textureCanvas, useJetable } from '../../moteur/outils';
 
 const style = {
@@ -238,4 +239,4 @@ function Eclairage({ dims, style: s }) {
   );
 }
 
-export default { style, Murs, Sol, Plafond, Eclairage, Decor, Cadre };
+export default { style, Murs, Sol, Plafond, Eclairage, Decor, Cadre, Transition };
