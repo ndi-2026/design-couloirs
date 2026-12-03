@@ -1,8 +1,9 @@
-// Assemble une section : structure, cadres placés d'après les données, porte, marqueur de retour.
+// Assemble une section : structure, cadres placés selon placement.json (voir placement.js), porte, marqueur de retour.
 // Le moteur gère le placement et les clics ; la section ne fait que le rendu de chaque morceau.
 import { useLayoutEffect, useMemo, useState } from 'react';
 import { useMusee } from './store';
-import { SECTIONS, dimensions, oeuvresDe } from './sections';
+import { SECTIONS, dimensions } from './sections';
+import { placerCartes } from './placement';
 import { useTextureOeuvre } from './outils';
 
 const HAUTEUR_YEUX = 1.7;
@@ -43,8 +44,11 @@ function Emplacement({ oeuvre, cote, z, dims, section }) {
 export default function Couloir({ section }) {
   const index = SECTIONS.indexOf(section);
   const catalogue = useMusee((s) => s.catalogue);
-  const oeuvres = useMemo(() => oeuvresDe(section.id, catalogue), [section.id, catalogue]);
-  const dims = useMemo(() => dimensions(oeuvres, section.style), [oeuvres, section.style]);
+  const emplacements = useMemo(
+    () => placerCartes(section.id, catalogue.filter((c) => c.sectionId === section.id)),
+    [section.id, catalogue],
+  );
+  const dims = useMemo(() => dimensions(section.style), [section.style]);
   const L = dims.longueur;
 
   // Point de vue de départ, posé sans animation à l'arrivée dans la section.
@@ -59,11 +63,6 @@ export default function Couloir({ section }) {
   const { Murs, Sol, Plafond, Eclairage, Decor, Porte, MarqueurRetour, PostEffets } = section;
   const p = { dims, style: section.style, section };
 
-  const emplacements = [
-    ...oeuvres.gauche.map((o, i) => ({ oeuvre: o, cote: -1, i })),
-    ...oeuvres.droite.map((o, i) => ({ oeuvre: o, cote: 1, i })),
-  ];
-
   return (
     <>
       <color attach="background" args={[section.style.couleurFond]} />
@@ -73,9 +72,9 @@ export default function Couloir({ section }) {
       <Eclairage {...p} />
       {Decor && <Decor {...p} />}
 
-      {emplacements.map(({ oeuvre, cote, i }) => (
-        <Emplacement key={oeuvre.id} oeuvre={oeuvre} cote={cote} dims={dims} section={section}
-          z={L / 2 - dims.margeEntree - (i + 0.5) * section.style.espacement} />
+      {emplacements.map(({ carte, mur, z }) => (
+        <Emplacement key={carte.id} oeuvre={carte} cote={mur === 'gauche' ? -1 : 1} dims={dims} section={section}
+          z={L / 2 - dims.margeEntree - z * (L - dims.margeEntree - dims.margeFond)} />
       ))}
 
       <group position={[0, 0, -L / 2 + 0.02]} {...porteProps}

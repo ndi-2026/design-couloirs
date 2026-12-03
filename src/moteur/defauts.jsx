@@ -14,7 +14,7 @@ export const STYLE_DEFAUT = {
   lumiere: 1,               // multiplicateur global de l'éclairage par défaut
   largeur: 6,               // dimensions du couloir (m)
   hauteur: 4,
-  espacement: 3.2,          // distance entre deux cadres d'un même mur
+  longueur: 14,             // longueur du couloir (m) ; les cartes sont placées par placement.json
   hauteurCadres: 1.8,       // hauteur du centre des cadres
 };
 

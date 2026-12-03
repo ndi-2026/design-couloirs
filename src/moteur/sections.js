@@ -20,21 +20,13 @@ export const SECTIONS = Object.entries(modules)
   })
   .sort((a, b) => a.debut - b.debut);
 
-/** Cartes d'une section (parmi toutes les cartes chargées), séparées par mur et triées par position. */
-export function oeuvresDe(sectionId, cartes) {
-  const liste = cartes.filter((o) => o.sectionId === sectionId);
-  const tri = (mur) => liste.filter((o) => o.mur === mur).sort((a, b) => a.position - b.position);
-  return { gauche: tri('gauche'), droite: tri('droite') };
-}
-
-/** Dimensions du couloir : la longueur s'adapte au nombre d'œuvres. */
-export function dimensions(oeuvres, style) {
-  const n = Math.max(oeuvres.gauche.length, oeuvres.droite.length, 1);
-  const margeEntree = 4.5, margeFond = 3;
+/** Dimensions du couloir (réglées par la scène via son style). */
+export function dimensions(style) {
   return {
     largeur: style.largeur,
     hauteur: style.hauteur,
-    longueur: margeEntree + n * style.espacement + margeFond,
-    margeEntree,
+    longueur: style.longueur,
+    margeEntree: 4.5,   // zone sans cadre près du point de vue de départ
+    margeFond: 3,       // zone sans cadre devant la porte
   };
 }

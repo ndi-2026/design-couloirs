@@ -58,14 +58,14 @@ export default {
 | `couleurFond`, `couleurMurs`, `couleurSol`, `couleurPlafond`, `couleurCadre` | | couleurs utilisées par les morceaux par défaut |
 | `lumiere` | `1` | multiplicateur de l'éclairage par défaut |
 | `largeur`, `hauteur` | `6`, `4` | dimensions du couloir en mètres |
-| `espacement` | `3.2` | distance entre deux cadres d'un même mur |
+| `longueur` | `14` | longueur du couloir en mètres |
 | `hauteurCadres` | `1.8` | hauteur du centre des cadres |
 
 Les composants reçoivent aussi le `style` : vous pouvez y ajouter vos propres clés.
 
 ### Props reçues par les composants 3D
 
-- **Tous** : `dims` (`{ largeur, hauteur, longueur }`, la longueur dépend du nombre d'œuvres), `style`, `section`.
+- **Tous** : `dims` (`{ largeur, hauteur, longueur }`), `style`, `section`.
 - Le couloir est centré sur l'origine : sol en `y = 0`, entrée vers `+z`, porte du fond vers `-z`.
 - **`Cadre`** : `{ oeuvre, texture, survol, style }`. À dessiner **à l'origine, face à +z**, centré. Le moteur le place sur le bon mur, à la bonne hauteur, et gère le clic. Toile conseillée : 1,6 × 1,2 m.
 - **`Porte`** : `{ actif, survol }`. Posée au sol, face à +z ; `actif = false` dans la dernière section.
