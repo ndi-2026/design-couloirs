@@ -1,7 +1,8 @@
 // 2016–2020 : « le musée instagrammable ». Pop, lisse, avec un premier malaise.
-// Étapes faites : ambiance, structure, éclairage. Le reste vient encore du moteur.
+// Étapes faites : ambiance, structure, éclairage, décor (voir decor.jsx). Le reste vient encore du moteur.
 import { useMemo } from 'react';
 import * as THREE from 'three';
+import { Decor } from './decor';
 import { textureCanvas, useJetable } from '../../moteur/outils';
 
 const style = {
@@ -238,13 +239,6 @@ function Eclairage({ dims, style: s }) {
       <primitive object={cible} position={[0, 1.6, -L / 2]} />
     </>
   );
-}
-
-/* ------------------------------------------------------------------ décor */
-
-// Brume claire « filtre photo » : adoucit le fond du couloir sans l'assombrir.
-function Decor({ dims, style: s }) {
-  return <fog attach="fog" args={[s.couleurFond, 7, dims.longueur + 10]} />;
 }
 
 export default { style, Murs, Sol, Plafond, Eclairage, Decor };

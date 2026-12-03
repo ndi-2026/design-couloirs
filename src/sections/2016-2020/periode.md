@@ -34,7 +34,13 @@ Troisième marche sur huit : on quitte le rétro sans arriver au moderne (look P
 ## Décor
 
 Structure : murs rose en haut, aplat corail en bas avec un bord ondulé façon Memphis souligné d'or ; mur du fond en « mur à selfie » (grande arche corail autour de la porte, confettis Memphis) ; sol en terrazzo rosé poli ; plinthes et corniche blanc laqué.
-Objets (à compléter) : pistes : néons en écriture cursive, plantes monstera, ring lights, compteurs de « likes », balançoire ou piscine à balles.
+Objets (dans `decor.jsx`), toujours hors de la zone des cadres (murs entre 1,2 et 2,4 m, de z 1,9 à z −4) :
+- **Néons cursifs** qui grésillent de temps en temps : « but first, selfie » (mur gauche) et « good vibes only » (mur droit) au-dessus des cadres ; « #nofilter » et un cœur sur le mur à selfie, de part et d'autre de l'arche. Ils teintent le mur de rose et brillent à travers la brume.
+- **Ring lights** sur trépied dans les coins près de la porte, braquées sur le joueur, avec un téléphone et un point REC qui clignote.
+- **Compteurs de likes** (« ♥ 1 248 ») flottant au-dessus des ring lights, qui montent tout seuls : le malaise, on est filmé et noté.
+- **Ballons métallisés** en deux grappes sous le plafond à mi-couloir, qui flottent doucement.
+- **Confettis** au sol, plus nombreux le long des murs.
+Pas de pièce maîtresse (balançoire, piscine à balles) : l'arche suffit comme photo spot.
 
 ## Placement des cartes
 
@@ -54,7 +60,7 @@ Aucune image pour l'instant.
 - [x] ambiance
 - [x] structure
 - [x] eclairage
-- [ ] decor
+- [x] decor
 - [ ] cadres
 - [ ] cartes
 - [ ] transition
