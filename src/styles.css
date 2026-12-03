@@ -1,0 +1,69 @@
+:root {
+  --encre: #f4efe6;
+  --discret: #b9b0a2;
+  --panneau: rgba(16, 14, 12, 0.94);
+  --accent: #d8b26a;
+  --commune: #9aa3ad;
+  --rare: #4f8fe0;
+  --epique: #a76bdc;
+  --legendaire: #e3a83b;
+}
+
+* { box-sizing: border-box; }
+html, body, #root, .app { margin: 0; height: 100%; overflow: hidden; }
+body { background: #000; color: var(--encre); font-family: Georgia, 'Times New Roman', serif; }
+
+/* Résolution réduite : on agrandit sans lisser pour avoir de vrais gros pixels. */
+.app.pixelise canvas { image-rendering: pixelated; }
+
+.bandeau { position: fixed; top: 16px; left: 16px; pointer-events: none; text-shadow: 0 1px 6px #000; }
+.sur-titre { font: 600 11px/1 system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+.bandeau h1 { margin: 6px 0 0; font-size: 26px; font-weight: normal; }
+
+.selecteur-dev { position: fixed; top: 16px; right: 16px; display: flex; gap: 8px; align-items: center;
+  font: 12px system-ui, sans-serif; color: var(--discret); background: rgba(0,0,0,.5); padding: 6px 10px; border-radius: 8px; }
+.selecteur-dev select { font: inherit; background: #1b1714; color: var(--encre); border: 1px solid #4a4036; border-radius: 4px; padding: 2px 4px; }
+
+.aide { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); margin: 0; font: 13px system-ui, sans-serif;
+  color: var(--discret); background: rgba(0,0,0,.55); padding: 8px 16px; border-radius: 999px; pointer-events: none;
+  white-space: nowrap; transition: opacity .3s; }
+.aide.cachee { opacity: 0; }
+
+/* ------------------------------------------------------------------ vue 2D */
+.vue2d { position: fixed; inset: 0; display: grid; place-items: center; padding: 32px;
+  background: rgba(8, 7, 6, .82); backdrop-filter: blur(4px);
+  opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
+.vue2d.ouverte { opacity: 1; visibility: visible; transition: opacity .45s .45s, visibility 0s .45s; }
+.vue2d article { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(280px, 1fr); gap: 36px; align-items: center;
+  width: min(1100px, 100%); max-height: 100%; overflow: auto; }
+.vue2d img { width: 100%; border: 10px solid #2a1d12; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+.vue2d h2 { font-size: 34px; font-weight: normal; margin: 12px 0 4px; line-height: 1.15; }
+.vue2d .annee { color: var(--discret); margin: 0 0 20px; font-size: 18px; }
+.vue2d .description { line-height: 1.6; margin: 0 0 12px; transition: filter .6s; }
+.vue2d .description.cryptee { filter: blur(6px); user-select: none; }
+.vue2d .verrou { font: 13px system-ui, sans-serif; color: var(--accent); margin: 0 0 24px; }
+.vue2d .boutons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+.vue2d button { font: 14px system-ui, sans-serif; color: var(--encre); background: transparent; border: 1px solid rgba(216,178,106,.5);
+  padding: 9px 14px; border-radius: 6px; cursor: pointer; }
+.vue2d button:hover { background: rgba(216,178,106,.15); }
+.vue2d button.principal { background: var(--accent); color: #1a140c; border-color: var(--accent); }
+.vue2d button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.rarete { font: 600 11px/1 system-ui, sans-serif; letter-spacing: .15em; text-transform: uppercase;
+  padding: 5px 8px; border-radius: 4px; border: 1px solid currentColor; }
+.rarete.commune { color: var(--commune); }
+.rarete.rare { color: var(--rare); }
+.rarete.epique { color: var(--epique); }
+.rarete.legendaire { color: var(--legendaire); }
+
+/* ------------------------------------------------------------------ transition par défaut */
+.transition-defaut { position: fixed; inset: 0; display: grid; place-items: center; background: #000;
+  opacity: 0; transition: opacity .4s; pointer-events: none; }
+.transition-defaut.visible { opacity: 1; }
+.transition-defaut span { font: 600 clamp(64px, 14vw, 160px)/1 system-ui, sans-serif; letter-spacing: .05em;
+  color: var(--encre); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 800px) {
+  .vue2d article { grid-template-columns: 1fr; gap: 16px; }
+  .aide { white-space: normal; width: calc(100% - 32px); text-align: center; border-radius: 10px; }
+}
