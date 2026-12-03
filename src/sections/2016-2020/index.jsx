@@ -1,5 +1,6 @@
 // 2016–2020 : « le musée instagrammable ». Pop, lisse, avec un premier malaise.
-// Étapes faites : ambiance, structure. Le reste vient encore du moteur.
+// Étapes faites : ambiance, structure, éclairage. Le reste vient encore du moteur.
+import { useMemo } from 'react';
 import * as THREE from 'three';
 import { textureCanvas, useJetable } from '../../moteur/outils';
 
@@ -204,6 +205,41 @@ function Plafond({ dims, style: s }) {
   );
 }
 
+/* ------------------------------------------------------------------ éclairage */
+
+// Lumière de musée à selfies : douce, partout pareille, flatteuse. Presque trop :
+// pas de coin d'ombre, rien n'échappe au regard (le malaise discret).
+function Eclairage({ dims, style: s }) {
+  const k = s.lumiere ?? 1;
+  const { hauteur: H, longueur: L } = dims;
+  // Une rangée de lampes au milieu du plafond, tous les 3,5 m.
+  const lampes = [];
+  for (let z = L / 2 - 2.5; z > -L / 2 + 1; z -= 3.5) lampes.push(z);
+  // La cible du projecteur doit être dans la scène pour que sa position compte.
+  const cible = useMemo(() => new THREE.Object3D(), []);
+  return (
+    <>
+      {/* Ciel blanc rosé, rebond corail venu du sol : le plafond n'est plus gris. */}
+      <hemisphereLight args={['#fff4f6', '#f3b8b4', 1.4 * k]} />
+      <ambientLight intensity={0.25 * k} color="#ffe8ee" />
+      {lampes.map((z) => (
+        <pointLight key={z} position={[0, H - 0.6, z]} intensity={6 * k} distance={9} decay={1.6} color="#ffeef2" />
+      ))}
+      {/* « Ring light » sur le mur à selfie du fond : l'arche ressort, comme sous un projecteur. */}
+      <spotLight
+        position={[0, H - 0.4, -L / 2 + 4]}
+        target={cible}
+        angle={0.6}
+        penumbra={0.9}
+        intensity={18 * k}
+        decay={1.4}
+        color="#ffd9e6"
+      />
+      <primitive object={cible} position={[0, 1.6, -L / 2]} />
+    </>
+  );
+}
+
 /* ------------------------------------------------------------------ décor */
 
 // Brume claire « filtre photo » : adoucit le fond du couloir sans l'assombrir.
@@ -211,4 +247,4 @@ function Decor({ dims, style: s }) {
   return <fog attach="fog" args={[s.couleurFond, 7, dims.longueur + 10]} />;
 }
 
-export default { style, Murs, Sol, Plafond, Decor };
+export default { style, Murs, Sol, Plafond, Eclairage, Decor };

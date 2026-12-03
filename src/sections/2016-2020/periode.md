@@ -53,7 +53,7 @@ Aucune image pour l'instant.
 - [ ] Brief validé (periode.md + moodboard)
 - [x] ambiance
 - [x] structure
-- [ ] eclairage
+- [x] eclairage
 - [ ] decor
 - [ ] cadres
 - [ ] cartes
