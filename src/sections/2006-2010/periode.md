@@ -34,7 +34,7 @@ Actuel : deux plantes low poly près de la porte. À compléter.
 
 ## Placement des cartes
 
-<!-- Où vont les cartes quand il y en a 2, 3 ou 4 (mur gauche/droite, proche/loin de l'entrée…). -->
+<!-- Où vont les cartes quand il y en a de 1 à 6 (mur gauche/droite, proche/loin de l'entrée…). -->
 À compléter.
 
 ## Transition d'entrée

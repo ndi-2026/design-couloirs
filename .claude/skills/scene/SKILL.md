@@ -9,7 +9,7 @@ argument-hint: <AAAA-AAAA> [ambiance|structure|eclairage|decor|cadres|cartes|tra
 Arguments : `$ARGUMENTS`. Le premier est la période (`2016-2020`), le second l'étape (facultatif).
 Dossier de la scène : `src/sections/<période>/`. Respecter les règles de `CLAUDE.md`.
 
-Étapes, dans l'ordre : `ambiance` (résolution, couleurs, brouillard), `structure` (murs, sol, plafond), `eclairage`, `decor`, `cadres`, `cartes` (placement pour 2, 3 et 4 cartes), `transition`.
+Étapes, dans l'ordre : `ambiance` (résolution, couleurs, brouillard), `structure` (murs, sol, plafond), `eclairage`, `decor`, `cadres`, `cartes` (placement de 1 à 6 cartes dans `placement.json`), `transition`.
 
 ## Sans étape : lire le brief et proposer un plan
 

@@ -1,4 +1,5 @@
 // Outils de développement pour designer les scènes sans dépendre des vraies cartes.
+import { NOMBRE_MAX, NOMBRE_MIN } from './placement';
 
 /** Cartes factices pour tester une disposition (même format que les cartes normalisées). */
 export function cartesFactices(section, n) {
@@ -21,7 +22,7 @@ export function reglagesDevUrl() {
   const p = new URLSearchParams(location.search);
   const n = Number(p.get('cartes'));
   return {
-    cartesTest: [2, 3, 4].includes(n) ? n : null,
+    cartesTest: Number.isInteger(n) && n >= NOMBRE_MIN && n <= NOMBRE_MAX ? n : null,
     emplacementsVisibles: p.get('emplacements') === '1',
   };
 }

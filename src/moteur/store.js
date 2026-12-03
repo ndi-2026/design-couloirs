@@ -29,7 +29,7 @@ export const useMusee = create((set, get) => ({
   erreurCatalogue: null,
   cartesObtenues: [],   // ids des cartes obtenues (vue 2D : description lisible)
 
-  // Outils de dev : cartesTest = 2 | 3 | 4 (cartes factices) ou null (vraies cartes)
+  // Outils de dev : cartesTest = 1 à 6 (cartes factices) ou null (vraies cartes)
   ...reglagesDevUrl(),
   setCartesTest: (n) => { majParamUrl('cartes', n); set({ cartesTest: n }); },
   setEmplacementsVisibles: (v) => { majParamUrl('emplacements', v); set({ emplacementsVisibles: v }); },

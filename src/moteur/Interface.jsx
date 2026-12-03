@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import { useMusee } from './store';
 import { SECTIONS } from './sections';
 import { urlImage } from './outils';
+import { NOMBRE_MAX, NOMBRE_MIN } from './placement';
 
 const RARETES = { commune: 'Commune', rare: 'Rare', epique: 'Épique', legendaire: 'Légendaire' };
 
@@ -23,9 +24,9 @@ function OutilsDev({ index, sauterA }) {
         <span>Cartes</span>
         <select value={cartesTest ?? ''} onChange={(e) => setCartesTest(e.target.value ? Number(e.target.value) : null)}>
           <option value="">Données</option>
-          <option value="2">Test : 2</option>
-          <option value="3">Test : 3</option>
-          <option value="4">Test : 4</option>
+          {Array.from({ length: NOMBRE_MAX - NOMBRE_MIN + 1 }, (_, i) => NOMBRE_MIN + i).map((n) => (
+            <option key={n} value={n}>Test : {n}</option>
+          ))}
         </select>
       </label>
       <label>
