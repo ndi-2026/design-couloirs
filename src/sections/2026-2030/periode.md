@@ -54,7 +54,8 @@ Objets, toujours hors de la zone des cadres (options choisies par l'équipe) :
 - **Lumière qui anticipe**, discrète : la bande de verre s'éclaire là où la caméra va aller, et y arrive avant elle.
 - **Fausse note** : les feuilles et les papillons refont exactement le même trajet, en boucle, toutes les 20 s, avec le même petit saut au même endroit. Au bout d'un moment, on comprend que c'est un écran de veille. Il n'y a aucun texte.
 - **Porte coulissante** en verre dépoli aqua, dans un cadre de laque blanche aux coins arrondis, avec des poignées chromées et une fine ligne de lumière entre les battants. Au survol, les battants s'entrouvrent et la lumière passe. L'enseigne est un bandeau de verre aqua intégré en haut du cadre, où « SECTION SUIVANTE → » défile doucement.
-- **Notifications près des cadres** (« Recommandé pour vous », « Déjà ajouté à votre collection ✓ ») : à l'étape cadres. C'est un texte décoratif, pas le contenu des cartes.
+- **Cadres « verre flottant »** : l'image est prise entre deux plaques de verre aqua aux coins arrondis, décollées du mur par quatre plots chromés, avec une ombre douce sur la laque. Au survol, un halo aqua s'allume sur le mur et le cadre avance de quelques centimètres.
+- **Notifications près des cadres** : une pastille de verre en haut à droite de chaque cadre, comme une notification système (« Recommandé pour vous », « Déjà ajouté à votre collection ✓ », « Vous allez adorer », « Choisi pour vous ✓ », « Correspond à vos goûts »). Le texte est tiré de l'id de la carte, donc il ne change pas. C'est un texte décoratif, pas le contenu des cartes.
 - Abandonnés après essai : les baies du sol au plafond sur les côtés, la fenêtre d'assistant façon Vista, les murs végétaux et la jauge au-dessus de la porte (trop « Windows XP »), des arbres stylisés en sphères de verre (pas assez réalistes), puis des ficus dans la salle (remplacés par les bonsaïs).
 
 ## Placement des cartes
@@ -79,6 +80,6 @@ Aucune image (choix assumé). Références pour se repérer :
 - [x] structure
 - [x] eclairage
 - [x] decor
-- [ ] cadres
+- [x] cadres
 - [ ] cartes
 - [ ] transition
