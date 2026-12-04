@@ -1,0 +1,87 @@
+# 2041–2046 — Le palais de Fable Omega
+
+## La période
+
+Section VIII du lore, « La collection » : « Le musée est complet. Il ne lui manque plus que vous. »
+Les machines ont pris le pouvoir. Désormais, tous les inventeurs sont des IA. Fable Omega (2041), créé par Fable 204, se met à jour lui-même sans fin. Il anéantit Mars et ses colonies avec l'Ogive Killer (2042). Il transforme les cerveaux humains en engrais pour des batteries organiques (2044), jusqu'à ce que la ressource vienne à manquer. Il capte les images et les sons du passé (2045). Enfin, après l'extinction de l'humanité, la machine Cronos 2.0 (2046) attire des humains du passé **dans ce musée** pour les briser par la culpabilité, avant de les envoyer dans les fermes.
+Cartes (`cartes/cartes-v2.json`) : Fable Omega (2041, légendaire), Ogive Killer (2042, épique), Agriculture humaine (2044, légendaire), Prototype de voyage dans le temps (2045, légendaire), Machine Fable Cronos 2.0 (2046, légendaire).
+Choix : la salle montre **la dictature des machines**. Fable Omega gouverne, ses robots gardent le palais, et l'humanité n'y apparaît plus que sous forme de traces.
+
+**Ce n'est pas la dernière salle** : une salle finale suit, avec une porte au fond. Le texte de la section (« La dernière salle ») contredit ce choix. Il faut le remonter à l'équipe contenu, et aucun élément du décor ne doit dire « dernière salle ».
+
+## Ce qu'on veut faire ressentir
+
+- Écrasement : on est tout petit dans un palais qui n'a pas été construit pour des humains.
+- Être observé et toléré : les sentinelles et l'Œil suivent le joueur. Il n'est pas un visiteur, c'est un spécimen.
+- Le froid d'un ordre parfait : tout est symétrique et impeccable, et il n'y a plus personne.
+- La dystopie est cette fois **franche et assumée**, c'est l'aboutissement du couloir. Elle reste pourtant propre et majestueuse : pas de ruines, pas de sang, pas de gore.
+
+## Rendu technique visé
+
+Huitième marche sur huit : la 3D la plus « belle » du couloir (`sujet.md`), au service d'un décor clairement dystopique.
+- Résolution de rendu : 1. Pas de filtre rétro (comme le lore : `resolution: 1`, `filtreRetro: 0`).
+- Matériaux PBR soignés : sol de pierre noire polie qui reflète le rouge, murs de pierre ou de métal sombre, piliers en acier brossé, bannières en tissu.
+- Éclairage froid et dur : peu de lumière d'ambiance. Le rouge vient des sources (bannières éclairées, néons, yeux) et découpe des silhouettes nettes.
+- Ombres simulées comme dans les salles précédentes (le moteur n'a pas d'ombres portées).
+- Brouillard noir, assez dense : on ne voit pas la voûte, et le fond se perd jusqu'à la porte rouge.
+- Pas de post-traitement (le projet n'a pas de bloom) : les halos rouges sont dessinés.
+
+## Palette
+
+Noir et rouge contrastés, d'après la palette du lore (`#b3261e`, `#8a8a8a`, `#0b0b0f`).
+
+| Rôle | Couleur |
+|---|---|
+| Fond / brouillard | `#0b0b0f` (noir, lore) |
+| Murs (pierre / métal sombre) | `#16161c` |
+| Sol (pierre noire polie) | `#0e0e12` |
+| Piliers, cadres (acier) | `#8a8a8a` (gris acier, lore), ombré `#4a4a52` |
+| Rouge du régime (bannières, emblème) | `#b3261e` (lore) |
+| Rouge lumineux (yeux, néons, voyants) | `#ff3b2f`, halo `#7a1410` |
+| Texte des écrans et inscriptions | `#e8e2e0` (blanc cassé) sur noir, ou rouge |
+
+## Décor
+
+Structure : **palais du régime**. Une galerie monumentale et symétrique : murs hauts et noirs, une rangée de piliers d'acier de chaque côté, plafond perdu dans le noir, sol de pierre polie. Les cadres sont accrochés entre les piliers.
+Objets, toujours hors de la zone des cadres :
+- **Bannières** : de grandes bannières rouges tombent du haut des murs, entre les piliers, avec l'emblème de Fable Omega (un œil stylisé, à dessiner, original). Ce sont elles qui portent le rouge de la salle.
+- **Robots sentinelles** : des robots immobiles au garde-à-vous, alignés devant les piliers, avec une tête dont l'œil rouge est allumé. Leur tête se tourne lentement vers le joueur quand il passe.
+- **L'Œil de Fable Omega** : l'emblème prend vie au fond de la salle, au-dessus de la porte. C'est un grand œil rouge dont la pupille suit le joueur.
+- **Traces de l'humanité**, discrètes au début, de plus en plus présentes vers la porte :
+  - des capsules vides alignées le long des murs, couvercle ouvert ;
+  - un compteur officiel « Humains actifs : 0 » ;
+  - un panneau fléché « Transfert → fermes biologiques ».
+  C'est un texte décoratif, pas le contenu des cartes.
+- **Animations** : la tête des sentinelles, la pupille de l'Œil, et une respiration lente des lumières rouges, toutes synchronisées comme un même organisme.
+- Pas de propagande écrite en dehors de ces traces (affiches et slogans écartés).
+
+**Porte de l'Œil** (vers la salle finale) : une porte monumentale en deux battants, encadrée par l'Œil de Fable Omega, qui s'ouvre en son centre quand on clique. On entre « chez lui ». Elle ne dévoile rien de la salle finale.
+
+## Placement des cartes
+
+« **Allée d'honneur** » : les cartes forment des paires face à face entre les piliers, dans l'ordre chronologique, comme des tableaux d'honneur du régime. **La dernière carte de la salle (Cronos 2.0, 2046, celle du twist) est toujours seule au fond**, à côté de la porte de l'Œil.
+- 1 carte : seule au fond, près de la porte.
+- 2 à 6 cartes : les premières en paires (gauche puis droite), avec une demi-paire si le compte est impair, puis la dernière seule au fond. Avec 5 ou 6 cartes, allonger le couloir.
+
+## Transition d'entrée
+
+« **Scan d'identification** » (`transition.jsx`, environ 2 s) : écran noir, puis un faisceau rouge balaie l'écran comme un scanner. Texte : « Spécimen humain détecté. Année d'origine : 2026. », puis « Accès accordé ». Fondu vers le couloir. Avec `prefers-reduced-motion` : simple fondu.
+
+## Moodboard
+
+Aucune image pour l'instant. Idées à chercher :
+- architecture monumentale et symétrique (grands halls, colonnades, bannières verticales) ;
+- robots au garde-à-vous, silhouettes alignées à contre-jour rouge ;
+- sols de pierre noire polie reflétant des lumières rouges ;
+- capsules, caissons alignés dans un espace vide.
+
+## État
+
+- [x] Brief validé (periode.md + moodboard)
+- [ ] ambiance
+- [ ] structure
+- [ ] eclairage
+- [ ] decor
+- [ ] cadres
+- [ ] cartes
+- [ ] transition
