@@ -1,8 +1,9 @@
 // 2031–2035 : « la salle de contrôle ». Le monde est délégué à un seul modèle ; personne aux commandes.
-// Étapes faites : ambiance, structure, éclairage, décor (decor.jsx, passe A). Le reste vient encore du moteur (src/moteur/defauts.jsx).
+// Étapes faites : ambiance, structure, éclairage, décor (decor.jsx), cadres (cadre.jsx). Le reste vient encore du moteur (src/moteur/defauts.jsx).
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { textureCanvas, useJetable } from '../../moteur/outils';
+import { Cadre } from './cadre';
 import { Decor } from './decor';
 import { MUR_ECRANS, RAMPE } from './mesures';
 
@@ -286,4 +287,4 @@ function Ombres({ dims }) {
   );
 }
 
-export default { style, Murs, Sol, Plafond, Eclairage, Decor };
+export default { style, Murs, Sol, Plafond, Eclairage, Decor, Cadre };
