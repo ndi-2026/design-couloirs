@@ -1,31 +1,13 @@
 // 2021–2025 : décor. Une galerie en pleine keynote : écran géant et compteur qui ne s'arrête jamais,
 // prompt projeté au sol, bannières de lancement, poussière irisée de génération.
 // Tout reste hors de la zone des cadres (murs entre 1,1 et 2,5 m).
-import { useMemo, useRef } from 'react';
+import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { textureCanvas, useJetable } from '../../moteur/outils';
+import { POLICE, useCanvasAnime } from './canvas';
 import { Generation } from './generation';
 import { ECRAN } from './mesures';
-
-const POLICE = 'system-ui, -apple-system, "Segoe UI", sans-serif';
-
-// Texture canvas qu'on redessine pendant l'animation.
-function useCanvasAnime(largeur, hauteur) {
-  const canvas = useMemo(() => {
-    const c = document.createElement('canvas');
-    c.width = largeur;
-    c.height = hauteur;
-    return c;
-  }, [largeur, hauteur]);
-  const texture = useJetable(() => {
-    const t = new THREE.CanvasTexture(canvas);
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 8;
-    return t;
-  }, [canvas]);
-  return [canvas, texture];
-}
 
 /* ------------------------------------------------------------------ écran keynote */
 

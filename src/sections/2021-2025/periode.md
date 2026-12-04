@@ -73,6 +73,6 @@ Aucune image pour l'instant. Idées à chercher :
 - [x] structure
 - [x] eclairage
 - [x] decor
-- [ ] cadres
+- [x] cadres
 - [ ] cartes
 - [ ] transition
