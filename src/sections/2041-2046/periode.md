@@ -21,24 +21,24 @@ Choix : la salle montre **la dictature des machines**. Fable Omega gouverne, ses
 Huitième marche sur huit : la 3D la plus « belle » du couloir (`sujet.md`), au service d'un décor clairement dystopique.
 - Résolution de rendu : 1. Pas de filtre rétro (comme le lore : `resolution: 1`, `filtreRetro: 0`).
 - Matériaux PBR soignés : sol de pierre noire polie qui reflète le rouge, murs de pierre ou de métal sombre, piliers en acier brossé, bannières en tissu.
-- Éclairage froid et dur : peu de lumière d'ambiance. Le rouge vient des sources (bannières éclairées, néons, yeux) et découpe des silhouettes nettes.
+- Éclairage dur : une lumière d'ambiance rouge sombre baigne toute la salle, et les sources (bannières éclairées, néons, yeux) y ajoutent des points de rouge vif qui découpent des silhouettes nettes.
 - Ombres simulées comme dans les salles précédentes (le moteur n'a pas d'ombres portées).
-- Brouillard noir, assez dense : on ne voit pas la voûte, et le fond se perd jusqu'à la porte rouge.
+- Brouillard rouge sang sombre, léger (à partir de 8 m) : la galerie se voit presque entière, et la voûte se perd dans le rouge.
 - Pas de post-traitement (le projet n'a pas de bloom) : les halos rouges sont dessinés.
 
 ## Palette
 
-Noir et rouge contrastés, d'après la palette du lore (`#b3261e`, `#8a8a8a`, `#0b0b0f`).
+**Tout rouge, dans la pénombre** : toute la salle baigne dans un rouge sang sombre, et seuls l'acier et les inscriptions s'en détachent. C'est un écart volontaire avec la palette du lore (`#b3261e`, `#8a8a8a`, `#0b0b0f`), décidé à l'étape ambiance.
 
 | Rôle | Couleur |
 |---|---|
-| Fond / brouillard | `#0b0b0f` (noir, lore) |
-| Murs (pierre / métal sombre) | `#16161c` |
-| Sol (pierre noire polie) | `#0e0e12` |
+| Fond / brouillard | `#300606` (rouge sang sombre) |
+| Murs (pierre teintée de rouge) | `#5a1210` |
+| Sol (pierre polie rouge noir) | `#240706` |
 | Piliers, cadres (acier) | `#8a8a8a` (gris acier, lore), ombré `#4a4a52` |
 | Rouge du régime (bannières, emblème) | `#b3261e` (lore) |
 | Rouge lumineux (yeux, néons, voyants) | `#ff3b2f`, halo `#7a1410` |
-| Texte des écrans et inscriptions | `#e8e2e0` (blanc cassé) sur noir, ou rouge |
+| Texte des écrans et inscriptions | `#e8e2e0` (blanc cassé) |
 
 ## Décor
 
@@ -78,7 +78,7 @@ Aucune image pour l'instant. Idées à chercher :
 ## État
 
 - [x] Brief validé (periode.md + moodboard)
-- [ ] ambiance
+- [x] ambiance
 - [ ] structure
 - [ ] eclairage
 - [ ] decor
