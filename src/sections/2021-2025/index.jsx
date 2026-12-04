@@ -1,10 +1,11 @@
 // 2021–2025 : « le musée qui s'écrit tout seul ». Galerie blanche, lumineuse, générée en direct par l'IA.
-// Étapes faites : ambiance, structure, éclairage, décor (decor.jsx), cadres (cadre.jsx). Le reste vient encore du moteur (src/moteur/defauts.jsx).
+// Étapes faites : ambiance, structure, éclairage, décor (decor.jsx), cadres (cadre.jsx), porte vitrée (porte.jsx). Le reste vient encore du moteur (src/moteur/defauts.jsx).
 import * as THREE from 'three';
 import { textureCanvas, useJetable } from '../../moteur/outils';
 import { Cadre } from './cadre';
 import { Decor } from './decor';
 import { ECRAN, ESTRADE, MODULE_PLAFOND } from './mesures';
+import { Porte } from './porte';
 
 const style = {
   resolution: 0.8,
@@ -299,4 +300,4 @@ function Ombres({ dims }) {
   );
 }
 
-export default { style, Murs, Sol, Plafond, Eclairage, Decor, Cadre };
+export default { style, Murs, Sol, Plafond, Eclairage, Decor, Cadre, Porte };
