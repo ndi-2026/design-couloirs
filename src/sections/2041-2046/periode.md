@@ -42,26 +42,35 @@ Huitième marche sur huit : la 3D la plus « belle » du couloir (`sujet.md`), a
 
 ## Décor
 
-Structure : **palais du régime**. Une galerie monumentale et symétrique : murs hauts et noirs, une rangée de piliers d'acier de chaque côté, plafond perdu dans le noir, sol de pierre polie. Les cadres sont accrochés entre les piliers.
+Structure : **palais du régime, construit par et pour les machines**. Une galerie symétrique de 14 m sur 4 m de haut, sans rien à l'échelle humaine :
+- murs en panneaux d'acier rivetés, teintés de rouge, numérotés au pochoir « SECT-08 · U-2046 » ;
+- **colonnes de calcul** collées aux murs : des baies de serveurs avec grille d'aération, colonne de LED qui clignotent par saccades et plaque d'identification. Elles découpent le couloir en trois travées où sont accrochés les cadres ;
+- **câbles** sous le plafond, qui convergent tous vers le haut de la porte, et un conduit le long de chaque mur au-dessus des cadres ;
+- sol de pierre polie avec des **marquages d'entrepôt automatisé** (voies pointillées, flèches vers la porte, ligne d'arrêt, zone hachurée, « SECT-08 », « VOIE 01 ») ;
+- au centre, un **convoyeur** strié, bordé de rails à filet rouge, qui défile lentement vers la porte : le visiteur n'est pas reçu, il est acheminé. Il remplace le tapis d'honneur prévu au départ.
 Objets, toujours hors de la zone des cadres :
 - **Bannières** : de grandes bannières rouges tombent du haut des murs, entre les piliers, avec l'emblème de Fable Omega (un œil stylisé, à dessiner, original). Ce sont elles qui portent le rouge de la salle.
-- **Robots sentinelles** : des robots immobiles au garde-à-vous, alignés devant les piliers, avec une tête dont l'œil rouge est allumé. Leur tête se tourne lentement vers le joueur quand il passe.
+- **Robots sentinelles** : des robots immobiles au garde-à-vous, alignés devant les colonnes, avec une tête dont l'œil rouge est allumé. Leur tête se tourne lentement vers le joueur quand il passe.
 - **L'Œil de Fable Omega** : l'emblème prend vie au fond de la salle, au-dessus de la porte. C'est un grand œil rouge dont la pupille suit le joueur.
+- **Scanner laser** : un plan laser rouge balaie régulièrement le couloir de bout en bout, comme une inspection automatique.
+- **Bras robotiques** : des bras articulés suspendus au plafond pivotent lentement vers le joueur, comme pour l'inspecter.
+- **Drones de surveillance** : quelques petits drones à œil rouge flottent sous le plafond et patrouillent.
+- **Langage machine** : les inscriptions mélangent texte et code (hexadécimal, identifiants, journaux système qui défilent). La salle n'est pas faite pour être lue par des humains.
 - **Traces de l'humanité**, discrètes au début, de plus en plus présentes vers la porte :
   - des capsules vides alignées le long des murs, couvercle ouvert ;
   - un compteur officiel « Humains actifs : 0 » ;
   - un panneau fléché « Transfert → fermes biologiques ».
   C'est un texte décoratif, pas le contenu des cartes.
-- **Animations** : la tête des sentinelles, la pupille de l'Œil, et une respiration lente des lumières rouges, toutes synchronisées comme un même organisme.
+- **Animations** : la tête des sentinelles, la pupille de l'Œil, les bras, les drones, le scanner, le convoyeur et les LED de calcul, sur la respiration lente des néons rouges.
 - Pas de propagande écrite en dehors de ces traces (affiches et slogans écartés).
 
 **Porte de l'Œil** (vers la salle finale) : une porte monumentale en deux battants, encadrée par l'Œil de Fable Omega, qui s'ouvre en son centre quand on clique. On entre « chez lui ». Elle ne dévoile rien de la salle finale.
 
 ## Placement des cartes
 
-« **Allée d'honneur** » : les cartes forment des paires face à face entre les piliers, dans l'ordre chronologique, comme des tableaux d'honneur du régime. **La dernière carte de la salle (Cronos 2.0, 2046, celle du twist) est toujours seule au fond**, à côté de la porte de l'Œil.
+« **Allée d'honneur** » : les cartes forment des paires face à face entre les piliers, dans l'ordre chronologique, dans les travées entre les colonnes de calcul. **La dernière carte de la salle (Cronos 2.0, 2046, celle du twist) est toujours seule au fond**, à côté de la porte de l'Œil.
 - 1 carte : seule au fond, près de la porte.
-- 2 à 6 cartes : les premières en paires (gauche puis droite), avec une demi-paire si le compte est impair, puis la dernière seule au fond. Avec 5 ou 6 cartes, allonger le couloir.
+- 2 à 6 cartes : les premières en paires (gauche puis droite), avec une demi-paire si le compte est impair, puis la dernière seule au fond. Le couloir garde 14 m : les trois travées correspondent aux positions z 0, 0,5 et 1.
 
 ## Transition d'entrée
 
@@ -79,7 +88,7 @@ Aucune image pour l'instant. Idées à chercher :
 
 - [x] Brief validé (periode.md + moodboard)
 - [x] ambiance
-- [ ] structure
+- [x] structure
 - [x] eclairage
 - [ ] decor
 - [ ] cadres
