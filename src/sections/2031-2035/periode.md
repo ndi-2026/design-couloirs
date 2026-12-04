@@ -77,4 +77,4 @@ Aucune image pour l'instant. Idées à chercher :
 - [x] decor
 - [x] cadres
 - [x] cartes
-- [ ] transition
+- [x] transition
