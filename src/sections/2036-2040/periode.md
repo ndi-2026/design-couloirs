@@ -76,7 +76,9 @@ Le prune des écrans de l'IA fait le lien entre le violet de 2031 et le rouge de
 
 **Mars** : par un trou du mur ou du plafond, une **traînée de navette** monte lentement dans le ciel : les humains partent.
 
-**Animations** : poussière qui flotte dans les faisceaux, néon qui grésille, compteurs de l'IA qui avancent, câble qui se balance doucement, traînée de la navette.
+**Fils électriques arrachés** : des fils pendent du plafond (bords des trous, bout de la rampe tombée) et se balancent doucement ; de temps en temps, l'un d'eux crache une gerbe d'**étincelles** qui tombent au sol, avec un bref éclair de lumière.
+
+**Animations** : poussière qui flotte dans les faisceaux, néon qui grésille, fils qui se balancent et lâchent des étincelles, compteurs de l'IA qui avancent, traînée de la navette.
 
 **Interdits** : aucun corps, aucune trace de violence, rien de gore.
 
@@ -106,7 +108,7 @@ Aucune image pour l'instant. Idées à chercher :
 
 - [ ] Brief validé (periode.md + moodboard)
 - [x] ambiance
-- [ ] structure
+- [x] structure
 - [ ] eclairage
 - [ ] decor
 - [ ] cadres
