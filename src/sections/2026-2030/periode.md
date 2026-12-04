@@ -10,46 +10,52 @@ Première période inventée : le design suit le lore des cartes (`cartes/cartes
 - la fusion nucléaire, juste avant un « effondrement mondial ».
 Les inventeurs signent désormais « X feat. IA ». L'IA reste aimable et serviable, mais c'est elle qui prend la main.
 
+Thème visuel : **le retour du Frutiger Aero** (néo-Aero). Comme chaque scène reprend l'esthétique de son époque (skeuomorphisme en 2011–2015, rose millennial en 2016–2020, galerie blanche « IA » en 2021–2025), celle-ci reprend la tendance qui revient vraiment en 2025–2026 : l'esthétique brillante de Windows Vista et 7 (2004–2013), avec du verre, des bulles, de l'eau, un ciel bleu et de l'herbe verte. La technologie y apparaît en alliée de la nature. C'est l'utopie éco-tech par excellence, et dans le lore c'est **la dernière fois** qu'elle y croit : Plastibio, la fusion propre. Une utopie trop lisse pour être vraie, juste avant l'effondrement.
+
 ## Ce qu'on veut faire ressentir
 
-- Le confort : tout est fait pour vous, sans friction. On n'a plus rien à demander ni à décider.
-- La continuité avec 2021–2025 : l'émerveillement retombe et devient de l'habitude. La keynote est finie, place au quotidien domestique et feutré.
-- Une gêne à peine perceptible : la pièce anticipe un peu trop (les lumières s'allument avant qu'on arrive, tout est déjà « recommandé pour vous »). Elle n'est jamais menaçante. Pas de rouge, pas de caméras, pas de glitch appuyé : c'est réservé aux scènes suivantes.
+- L'optimisme lumineux d'un fond d'écran : tout est propre, brillant, frais. On respire.
+- Le confort sans friction : tout est fait pour vous, on n'a plus rien à décider.
+- L'évolution par rapport à 2021–2025 : la galerie blanche et mate devient un monde brillant, saturé et vivant. Au blanc de keynote succèdent le bleu ciel et le vert, à l'enduit mat le verre et l'eau.
+- Une gêne à peine perceptible : c'est **trop** parfait. Le ciel est un écran, l'herbe ne bouge pas, la pièce anticipe ce qu'on va faire. Elle n'est jamais menaçante. Pas de rouge, pas de caméras, pas de glitch appuyé : c'est réservé aux scènes suivantes.
 
 ## Rendu technique visé
 
-Cinquième marche sur huit. La qualité continue de monter, mais la lumière commence à refroidir et à baisser après la scène la plus lumineuse du couloir.
+Cinquième marche sur huit. La qualité monte encore et les matériaux deviennent **brillants**, ce qui est nouveau dans le couloir.
 - Résolution de rendu : 0.9. Pas de filtre rétro. Le JSON de l'équipe contenu propose 0.8 avec `filtreRetro: 0.2` : écart à leur signaler.
-- Textures lissées en 512 px : résine de sol satinée, enduit mat, textile de banquette.
-- Matériaux standard (PBR) : sol en résine légèrement réfléchissant, murs mats, verre dépoli, aluminium.
-- Éclairage indirect : bandeaux LED en gorge (au plafond et au pied des murs), plus quelques lampes douces. Ombres **simulées** comme en 2021–2025, sans toucher au moteur.
-- Brouillard léger gris pervenche, un peu plus présent qu'en 2021–2025.
+- Textures lissées en 512 px, beaucoup de dégradés (ciel, verre, reflets).
+- Matériaux standard ou physiques (PBR) : surfaces laquées brillantes, verre translucide teinté aqua, chrome. Sol nacré très réfléchissant.
+- Lumière du jour, claire et légèrement froide, venue d'une grande verrière en ciel. Ombres et reflets **simulés** sans toucher au moteur : dégradés, bandes de reflet « gloss » sur le verre.
+- Formes arrondies partout : angles en gorge, bords en boudin, rien de pointu.
+- Brouillard léger bleu ciel.
 
 ## Palette
 
 | Rôle | Couleur |
 |---|---|
-| Fond / brouillard | `#cfd0e0` (gris pervenche) |
-| Murs (enduit mat) | `#d8d8e8` |
-| Sol (résine satinée) | `#a9a9bf` |
-| Plafond | `#c4c5d8` |
-| Bandeaux LED, accents d'interface | `#6a6fb8` (pervenche) → halo `#a8adf0` |
-| Lampes douces (seule touche chaude) | `#ffd9b0` |
-| Cadres (aluminium anodisé) | `#8e90a8` |
-| Texte, ombres, écrans éteints | `#232740` (bleu nuit) |
-| Plantes | `#5f8f6a` (vert éteint) |
+| Fond / brouillard | `#d4f0fc` (bleu ciel pâle) |
+| Ciel de la verrière | `#2f9ee8` (zénith) → `#bfe8ff` (horizon), nuages `#ffffff` |
+| Murs (laque blanche) | `#f4fbff` |
+| Bande de verre aqua (bas des murs) | `#5ccfe6` → `#b8f0fa` |
+| Sol (nacré) | `#e6f5fb` |
+| Plafond, gorges | `#ffffff` |
+| Accent vert (herbe, feuilles) | `#7ccf3f` → `#c3f07a` |
+| Accent bleu (interface, reflets) | `#1e88e5` |
+| Cadres (chrome bleuté) | `#cfe6f2` |
+| Texte, curseur | `#0b3c5d` (bleu marine) |
 
 ## Décor
 
-Structure : la galerie blanche de 2021–2025 devenue showroom de maison connectée. Murs mats aux angles adoucis, gorges lumineuses au plafond et en pied de mur, sol en résine satinée, porte du fond conservée.
+Structure : une galerie « aero » lumineuse. Murs laqués blancs, arrondis en gorge au plafond. Une bande de verre aqua court en bas des murs, avec un reflet brillant. Le sol est nacré et le plafond s'ouvre sur une grande **verrière en ciel** (dégradé bleu et nuages).
 Objets, toujours hors de la zone des cadres :
-- **Barre au sol** au début du couloir, à la place de la barre de prompt de 2021–2025. On n'a plus besoin de taper : elle affiche « C'est fait. Ne vous occupez de rien. ✓ », sans curseur.
-- **Lumières qui anticipent** : les bandeaux LED s'allument progressivement juste **devant** le joueur, avant qu'il arrive.
-- **Notifications polies** : de petites bulles translucides flottent près des cadres (« Recommandé pour vous », « Déjà ajouté à votre collection ✓ »). C'est un texte décoratif, pas le contenu des cartes.
-- **Écran d'état** au-dessus de la porte, à la place de l'écran keynote : petit et calme (« Tout est sous contrôle », « 21 °C », « Confort optimal »).
-- **Fausse note unique** : de temps en temps, cet écran affiche « Accès suspendu » pendant une fraction de seconde, puis revient comme si de rien n'était.
-- **Plantes en pot** et une **banquette** basse : c'est la dernière salle où il reste du vert.
-- Pas de foule, pas de bruit visuel : la pièce est vide, propre et rangée.
+- **Barre au sol** au début du couloir, version Aero : une bulle de notification en verre brillant, « C'est fait. Ne vous occupez de rien. ✓ ». Elle remplace la barre de prompt de 2021–2025 : on n'a plus besoin de taper.
+- **Bulles** de savon et de verre qui montent doucement dans l'air, avec un reflet irisé.
+- **Aquarium** : derrière la bande de verre, de l'eau et quelques poissons tropicaux qui passent.
+- **Herbe et plantes** en jardinières de verre : c'est la dernière salle où il reste du vert.
+- **Lumières qui anticipent** : la bande de verre s'illumine juste devant le joueur, avant qu'il arrive.
+- **Notifications polies** : de petites bulles brillantes près des cadres (« Recommandé pour vous », « Déjà ajouté à votre collection ✓ »). C'est un texte décoratif, pas le contenu des cartes.
+- **Écran d'état** au-dessus de la porte, façon gadget de bureau Vista : « Tout est sous contrôle », « 21 °C », « Confort optimal ».
+- **Fausse note unique** : de temps en temps, le ciel de la verrière se fige ou l'écran affiche « Accès suspendu » une fraction de seconde, puis tout revient comme si de rien n'était.
 
 ## Placement des cartes
 
@@ -57,21 +63,21 @@ Comme en 2021–2025, pour la continuité : réparties régulièrement sur toute
 
 ## Transition d'entrée
 
-« Je m'en occupe » (`transition.jsx`, environ 2,5 s). Elle reprend la barre de chat de 2021–2025, sauf que cette fois le joueur n'a rien à écrire. Sur un fond gris pervenche, une notification arrive : « Votre visite 2026–2030 est prête ». Un interrupteur « Accepter » se met sur oui tout seul, avant qu'on ait pu cliquer. Fondu vers le couloir.
+« Je m'en occupe » (`transition.jsx`, environ 2,5 s). Fond de ciel bleu avec des bulles. Une fenêtre de notification en verre façon Vista arrive : « Votre visite 2026–2030 est prête ». L'interrupteur « Accepter » passe sur oui tout seul, avant qu'on ait pu cliquer. Fondu vers le couloir.
 
 ## Moodboard
 
-Aucune image (choix assumé). Idées pour se repérer :
-- showrooms de maison connectée, éclairage indirect en gorge ;
-- interfaces d'assistants et notifications système (bulles translucides, coches) ;
-- lumière froide de fin de journée dans un intérieur minimaliste.
+Aucune image (choix assumé). Références pour se repérer :
+- Frutiger Aero et Frutiger Eco : fonds d'écran de Windows Vista et 7, bulles, gouttes d'eau, aurores, poissons, herbe sous un ciel bleu ;
+- les interfaces en verre translucide (« Aero glass ») et les icônes brillantes en 3D des années 2006–2012 ;
+- le retour de cette esthétique en 2025–2026 (articles Kittl, Creative Bloq, Guardian).
 
 ## État
 
 - [x] Brief validé (periode.md + moodboard)
-- [ ] ambiance
-- [ ] structure
-- [ ] eclairage
+- [x] ambiance
+- [x] structure
+- [x] eclairage
 - [ ] decor
 - [ ] cadres
 - [ ] cartes
