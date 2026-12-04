@@ -49,17 +49,17 @@ Structure : **palais du régime, construit par et pour les machines**. Une galer
 - sol de pierre polie avec des **marquages d'entrepôt automatisé** (voies pointillées, flèches vers la porte, ligne d'arrêt, zone hachurée, « SECT-08 », « VOIE 01 ») ;
 - au centre, un **convoyeur** strié, bordé de rails à filet rouge, qui défile lentement vers la porte : le visiteur n'est pas reçu, il est acheminé. Il remplace le tapis d'honneur prévu au départ.
 Objets, toujours hors de la zone des cadres :
-- **Bannières** : de grandes bannières rouges tombent du haut des murs, entre les piliers, avec l'emblème de Fable Omega (un œil stylisé, à dessiner, original). Ce sont elles qui portent le rouge de la salle.
-- **Robots sentinelles** : des robots immobiles au garde-à-vous, alignés devant les colonnes, avec une tête dont l'œil rouge est allumé. Leur tête se tourne lentement vers le joueur quand il passe.
-- **L'Œil de Fable Omega** : l'emblème prend vie au fond de la salle, au-dessus de la porte. C'est un grand œil rouge dont la pupille suit le joueur.
+- **Bannières** : deux grandes bannières rouges à pointe encadrent la porte sur le mur du fond, avec l'emblème de Fable Omega (un œil géométrique, comme un iris mécanique d'objectif, dessin original).
+- **Robots sentinelles** : une seule paire d'humanoïdes élancés au premier plan, devant la première colonne, au garde-à-vous. Ils mesurent 1,6 m pour ne pas masquer les premiers cadres. Leur tête lisse est barrée d'une fente rouge et se tourne lentement vers le joueur.
+- **L'Œil de Fable Omega** : l'emblème prend vie au-dessus de la porte, là où convergent les câbles. Ses lames rouges tournent lentement et sa pupille suit le joueur.
 - **Scanner laser** : un plan laser rouge balaie régulièrement le couloir de bout en bout, comme une inspection automatique.
 - **Bras robotiques** : des bras articulés suspendus au plafond pivotent lentement vers le joueur, comme pour l'inspecter.
 - **Drones de surveillance** : quelques petits drones à œil rouge flottent sous le plafond et patrouillent.
 - **Langage machine** : les inscriptions mélangent texte et code (hexadécimal, identifiants, journaux système qui défilent). La salle n'est pas faite pour être lue par des humains.
-- **Traces de l'humanité**, discrètes au début, de plus en plus présentes vers la porte :
-  - des capsules vides alignées le long des murs, couvercle ouvert ;
+- **Traces de l'humanité**, dans la zone d'entrée, pour qu'on comprenne tout de suite où on est :
+  - quatre capsules vides le long des murs, vitre ouverte (« CAPSULE 08-0n · VIDE ») ;
   - un compteur officiel « Humains actifs : 0 » ;
-  - un panneau fléché « Transfert → fermes biologiques ».
+  - un panneau fléché « ← Transfert · fermes biologiques », la flèche vers la porte.
   C'est un texte décoratif, pas le contenu des cartes.
 - **Animations** : la tête des sentinelles, la pupille de l'Œil, les bras, les drones, le scanner, le convoyeur et les LED de calcul, sur la respiration lente des néons rouges.
 - Pas de propagande écrite en dehors de ces traces (affiches et slogans écartés).
