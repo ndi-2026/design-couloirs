@@ -43,8 +43,8 @@ Choix : après le palais rouge saturé, une **rupture totale**. Une salle noire 
 
 ## Placement des cartes
 
-Une seule carte, **sur le pupitre au centre de la salle**, face à l'entrée. Les autres nombres (2 à 6) n'ont pas de sens ici : *à trancher* (proposition : toujours le pupitre pour la 1re, les suivantes sur les murs par défaut).
-**Besoin moteur** : le placement ne connaît que `mur: "gauche" | "droite"`. Il faut un emplacement libre, par exemple `{ "mur": "centre", "z": 0.5 }`, ou une position et une rotation données par la scène. Ce changement se fait à part, dans une branche `moteur/...`, avec une valeur par défaut.
+Une seule carte (Cronos 2.0), **à plat sur le plateau du pupitre**, face à l'entrée : emplacement `"mur": "libre"` du moteur (branche `moteur/emplacement-libre`), position et inclinaison calculées depuis les mesures du pupitre. Au clic, la caméra se place 1,5 m au-dessus de la carte, dans l'axe du plateau.
+Les autres nombres n'arrivent pas en jeu. Par sécurité, de 2 à 6 cartes : la plus ancienne sur le pupitre, les suivantes sur les murs invisibles, dans la pénombre.
 
 ## Transition d'entrée
 
@@ -64,5 +64,5 @@ Pas de moodboard (décision du 2026-12-04 : on teste directement). Références 
 - [x] eclairage
 - [x] decor
 - [x] cadres
-- [ ] cartes
+- [x] cartes
 - [ ] transition
