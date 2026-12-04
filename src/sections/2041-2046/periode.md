@@ -71,7 +71,10 @@ Objets, toujours hors de la zone des cadres :
 ## Placement des cartes
 
 **Cronos 2.0 (2046, la carte du twist) passe dans la salle finale** (décision du 2026-12-04). Dans les données de l'équipe contenu, elle appartient encore à 2041-2046 : il faut leur demander de changer sa section. Il reste ici 4 cartes : Fable Omega, Ogive Killer, Agriculture humaine, Prototype de voyage dans le temps.
-Les cartes sont rangées dans les trois travées entre les colonnes de calcul (positions z 0, 0,5 et 1 ; couloir de 14 m). Disposition à définir à l'étape `cartes`.
+Les cartes sont rangées dans les trois travées entre les colonnes de calcul (positions z 0, 0,5 et 1 ; couloir de 14 m), **en remplissant depuis l'entrée, par paires (gauche puis droite)** :
+- 1 : gauche de la 1re travée ; 2 : paire dans la 1re travée ; 3 : paire, puis gauche de la 2e ;
+- **4 (cas normal) : deux paires dans les deux premières travées**, la dernière travée devant la porte reste vide ;
+- 5 : deux paires, puis gauche de la 3e ; 6 : trois paires.
 
 ## Transition d'entrée
 
@@ -93,5 +96,5 @@ Aucune image pour l'instant. Idées à chercher :
 - [x] eclairage
 - [x] decor
 - [x] cadres
-- [ ] cartes
+- [x] cartes
 - [ ] transition
