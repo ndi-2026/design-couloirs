@@ -11,8 +11,8 @@ import { PUPITRE_Z, PROJECTEUR } from './mesures.js';
 // Dimensions du pupitre (m) : un lutrin sobre, pied fin, plateau incliné vers le visiteur.
 export const PUPITRE = {
   hauteurPlateau: 1.05,   // centre du plateau
-  largeur: 0.72,
-  profondeur: 0.52,
+  largeur: 0.9,
+  profondeur: 0.68,
   inclinaison: 0.42,      // ~24°, vers l'entrée (+z)
   epaisseur: 0.03,
 };
@@ -33,7 +33,7 @@ export function Pupitre({ style }) {
         <meshStandardMaterial {...metal} />
       </mesh>
       {/* Plateau incliné vers le visiteur, avec une butée au bas pour retenir la carte. */}
-      <group position-y={h} rotation-x={-a}>
+      <group position-y={h} rotation-x={a}>
         <mesh>
           <boxGeometry args={[l, e, p]} />
           <meshStandardMaterial {...metal} />

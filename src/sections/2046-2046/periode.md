@@ -36,6 +36,7 @@ Choix : après le palais rouge saturé, une **rupture totale**. Une salle noire 
 - **Pupitre** au centre : un lutrin sobre (pied fin, plateau incliné vers le visiteur) qui porte la carte.
 - **Projecteur** : fixé au plafond, au-dessus du pupitre. Son faisceau tombe droit vers le sol et découpe un disque de lumière autour du pupitre.
 - **Pas de sortie** : ni porte ni trou au fond (la fosse a été essayée puis retirée le 2026-12-04). Derrière le pupitre, seulement le noir.
+- **Cadre** : la carte est posée à plat sur le plateau du pupitre (plateau de 90 × 68 cm, incliné d'environ 24° vers le visiteur). Pas de cadre doré ni de vitrine : une fine plaque de métal noir qui porte l'image (80 × 60 cm, 4:3). L'image n'est pas éclairée par le projecteur, sinon elle serait brûlée. Au survol, un liseré blanc s'allume autour de l'image et la carte se soulève à peine.
 - **Marqueur de retour** : une fine flèche grise au sol, sans texte, entre l'entrée et le disque de lumière.
 - **Animations** : une seule, une poussière très lente qui flotte dans le faisceau.
 - Aucun texte, aucune inscription.
@@ -62,6 +63,6 @@ Pas de moodboard (décision du 2026-12-04 : on teste directement). Références 
 - [x] structure
 - [x] eclairage
 - [x] decor
-- [ ] cadres
+- [x] cadres
 - [ ] cartes
 - [ ] transition
