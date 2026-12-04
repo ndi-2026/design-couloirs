@@ -1,5 +1,5 @@
 // 2021–2025 : « le musée qui s'écrit tout seul ». Galerie blanche, lumineuse, générée en direct par l'IA.
-// Étapes faites : ambiance, structure. Le reste vient encore du moteur (src/moteur/defauts.jsx).
+// Étapes faites : ambiance, structure, éclairage. Le reste vient encore du moteur (src/moteur/defauts.jsx).
 import * as THREE from 'three';
 import { textureCanvas, useJetable } from '../../moteur/outils';
 
@@ -207,6 +207,99 @@ function Plafond({ dims, style: s }) {
   );
 }
 
+/* ------------------------------------------------------------------ éclairage */
+
+// Lumière de galerie : blanche, neutre, venue d'en haut, partout pareille. Pas d'ombres portées dans le moteur :
+// on les simule par des bandes dégradées (pied et haut des murs, devant les estrades).
+function Eclairage({ dims, style: s }) {
+  const k = s.lumiere ?? 1;
+  const { hauteur: H, longueur: L } = dims;
+  const fond = -L / 2;
+  // Une rangée de lampes sous la bande lumineuse du plafond, tous les 3 m.
+  const lampes = [];
+  for (let z = L / 2 - 2; z > fond + 1; z -= 3) lampes.push(z);
+  // Projecteurs de scène posés sur les estrades, braqués vers le couloir (le joueur).
+  const cible = useJetable(() => new THREE.Object3D(), []);
+  const xProjecteur = ESTRADE.passage / 2 + 0.5;
+
+  return (
+    <>
+      {/* Ciel blanc pur, rebond clair et légèrement lavande depuis le sol : rien n'est gris ni beige. */}
+      <hemisphereLight args={['#ffffff', '#e6e3ee', 1.5 * k]} />
+      <ambientLight intensity={0.35 * k} color="#f6f5ff" />
+      {lampes.map((z) => (
+        <pointLight key={z} position={[0, H - 0.5, z]} intensity={5 * k} distance={11} decay={1.5} color="#ffffff" />
+      ))}
+      {[-1, 1].map((cote) => (
+        <spotLight key={cote} position={[cote * xProjecteur, ESTRADE.hauteur + 0.5, fond + 0.8]} target={cible}
+          angle={0.45} penumbra={0.85} intensity={10 * k} decay={1.3} distance={L} color="#f1edff" />
+      ))}
+      <primitive object={cible} position={[0, 1.5, L / 2 - 2]} />
+      <Ombres dims={dims} />
+    </>
+  );
+}
+
+// Ombres simulées : bandes transparentes, sombres d'un côté (bas de la texture), nulles de l'autre (haut).
+// Le +y local de chaque bande pointe vers là où l'ombre s'efface.
+function Ombres({ dims }) {
+  const { largeur: W, hauteur: H, longueur: L } = dims;
+  const fond = -L / 2;
+  const degrade = useJetable(() => textureCanvas(4, 128, (g, w, h) => {
+    const d = g.createLinearGradient(0, h, 0, 0);
+    d.addColorStop(0, '#fff');
+    d.addColorStop(0.35, '#555');
+    d.addColorStop(1, '#000');
+    g.fillStyle = d;
+    g.fillRect(0, 0, w, h);
+  }), []);
+  const mat = (opacite) => new THREE.MeshBasicMaterial({
+    color: '#2b2840', alphaMap: degrade, transparent: true, opacity: opacite, depthWrite: false,
+  });
+  const matSol = useJetable(() => mat(0.22), [degrade]);
+  const matPied = useJetable(() => mat(0.16), [degrade]);
+  const matHaut = useJetable(() => mat(0.12), [degrade]);
+  const largeurEstrade = (W - ESTRADE.passage) / 2;
+  const e = 0.004; // décollement des surfaces
+
+  return (
+    <group>
+      {[-1, 1].map((cote) => (
+        <group key={cote}>
+          {/* sol, le long du mur */}
+          <mesh position={[cote * (W / 2 - 0.35), e, 0]} rotation={[-Math.PI / 2, 0, cote * Math.PI / 2]} material={matSol}>
+            <planeGeometry args={[L, 0.7]} />
+          </mesh>
+          {/* pied du mur */}
+          <mesh position={[cote * (W / 2 - e), 0.2, 0]} rotation-y={-cote * Math.PI / 2} material={matPied}>
+            <planeGeometry args={[L, 0.4]} />
+          </mesh>
+          {/* haut du mur, sous le plafond */}
+          <mesh position={[cote * (W / 2 - e), H - 0.4, 0]} rotation={[0, -cote * Math.PI / 2, Math.PI]} material={matHaut}>
+            <planeGeometry args={[L, 0.8]} />
+          </mesh>
+          {/* sol, devant l'estrade */}
+          <mesh position={[cote * (ESTRADE.passage / 2 + largeurEstrade / 2), e, fond + ESTRADE.profondeur + 0.15]}
+            rotation={[-Math.PI / 2, 0, Math.PI]} material={matSol}>
+            <planeGeometry args={[largeurEstrade, 0.3]} />
+          </mesh>
+        </group>
+      ))}
+      {/* pied et haut du mur du fond */}
+      <mesh position={[0, 0.2, fond + e]} material={matPied}>
+        <planeGeometry args={[W, 0.4]} />
+      </mesh>
+      <mesh position={[0, H - 0.4, fond + e]} rotation-z={Math.PI} material={matHaut}>
+        <planeGeometry args={[W, 0.8]} />
+      </mesh>
+      {/* sol, au pied du mur du fond (passage de la porte) */}
+      <mesh position={[0, e, fond + 0.25]} rotation={[-Math.PI / 2, 0, Math.PI]} material={matSol}>
+        <planeGeometry args={[ESTRADE.passage, 0.5]} />
+      </mesh>
+    </group>
+  );
+}
+
 /* ------------------------------------------------------------------ décor */
 
 // Brouillard très léger et lointain : il adoucit juste le fond, sans voiler le couloir.
@@ -214,4 +307,4 @@ function Decor({ dims, style: s }) {
   return <fog attach="fog" args={[s.couleurFond, 9, dims.longueur + 14]} />;
 }
 
-export default { style, Murs, Sol, Plafond, Decor };
+export default { style, Murs, Sol, Plafond, Eclairage, Decor };
