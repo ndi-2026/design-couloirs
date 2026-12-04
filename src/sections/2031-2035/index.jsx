@@ -1,5 +1,5 @@
 // 2031–2035 : « la salle de contrôle ». Le monde est délégué à un seul modèle ; personne aux commandes.
-// Étapes faites : ambiance, structure. Le reste vient encore du moteur (src/moteur/defauts.jsx).
+// Étapes faites : ambiance, structure, éclairage. Le reste vient encore du moteur (src/moteur/defauts.jsx).
 import * as THREE from 'three';
 import { textureCanvas, useJetable } from '../../moteur/outils';
 import { MUR_ECRANS, RAMPE } from './mesures';
@@ -171,6 +171,112 @@ function Plafond({ dims, style: s }) {
   );
 }
 
+/* ------------------------------------------------------------------ éclairage */
+
+// Salle de contrôle de nuit : presque pas de lumière d'ambiance. La lumière vient des néons
+// (tubes sur les rampes du plafond, filets au pied des murs) et, au fond, du mur d'écrans.
+// Pas de bloom dans le projet : la lueur des néons est simulée par des halos additifs.
+function Eclairage({ dims, style: s }) {
+  const k = s.lumiere ?? 1;
+  const { hauteur: H, longueur: L } = dims;
+  const fond = -L / 2;
+  const lampes = [];
+  for (let z = L / 2 - 2; z > fond + 1; z -= 3) lampes.push(z);
+
+  return (
+    <>
+      <hemisphereLight args={['#5a4a9a', '#0a0814', 0.45 * k]} />
+      <ambientLight intensity={0.12 * k} color="#3a2f66" />
+      {/* Sous chaque rampe, une rangée de lumières violettes. */}
+      {[-1, 1].map((cote) => lampes.map((z) => (
+        <pointLight key={`${cote}${z}`} position={[cote * RAMPE.x, H - RAMPE.descente - 0.15, z]}
+          intensity={2.6 * k} distance={6} decay={1.6} color={s.couleurNeonVif} />
+      )))}
+      {/* Lueur bleutée du mur d'écrans, qui baigne la fin du couloir. */}
+      {/* Placée haut et près du mur : son reflet sur le sol laqué reste au fond, discret. */}
+      <pointLight position={[0, 3.4, fond + 0.9]} intensity={3 * k} distance={6} decay={1.5} color="#7d8cff" />
+      <Neons dims={dims} style={s} />
+      <Ombres dims={dims} />
+    </>
+  );
+}
+
+// Texture de halo : forte au centre (v = 0,5), nulle sur les bords. Sert d'alphaMap.
+function dessinHalo(g, w, h) {
+  const d = g.createLinearGradient(0, 0, 0, h);
+  d.addColorStop(0, '#000');
+  d.addColorStop(0.5, '#fff');
+  d.addColorStop(1, '#000');
+  g.fillStyle = d;
+  g.fillRect(0, 0, w, h);
+}
+
+// Néons : tubes émissifs (couleur pleine, sans tone mapping) + halo additif autour.
+function Neons({ dims, style: s }) {
+  const { largeur: W, hauteur: H, longueur: L } = dims;
+  const texHalo = useJetable(() => textureCanvas(4, 64, dessinHalo), []);
+  const matTube = useJetable(() => new THREE.MeshBasicMaterial({ color: s.couleurNeonVif, toneMapped: false }), [s]);
+  const matHalo = useJetable(() => new THREE.MeshBasicMaterial({
+    color: s.couleurNeon, alphaMap: texHalo, transparent: true, opacity: 0.55,
+    blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
+  }), [s, texHalo]);
+  const yTube = H - RAMPE.descente - RAMPE.epaisseur / 2 - 0.015;
+
+  return (
+    <group>
+      {[-1, 1].map((cote) => (
+        <group key={cote}>
+          {/* tube sous la rampe du plafond, et son halo sur le plafond */}
+          <mesh position={[cote * RAMPE.x, yTube, 0]} rotation-x={Math.PI / 2} material={matTube}>
+            <cylinderGeometry args={[0.018, 0.018, L, 8]} />
+          </mesh>
+          <mesh position={[cote * RAMPE.x, H - 0.005, 0]} rotation={[Math.PI / 2, 0, Math.PI / 2]} material={matHalo}>
+            <planeGeometry args={[L, 1.1]} />
+          </mesh>
+          {/* filet au pied du mur, et son halo sur le mur et sur le sol */}
+          <mesh position={[cote * (W / 2 - 0.02), 0.1, 0]} rotation-x={Math.PI / 2} material={matTube}>
+            <cylinderGeometry args={[0.008, 0.008, L, 6]} />
+          </mesh>
+          <mesh position={[cote * (W / 2 - 0.004), 0.1, 0]} rotation-y={-cote * Math.PI / 2} material={matHalo}>
+            <planeGeometry args={[L, 0.5]} />
+          </mesh>
+          <mesh position={[cote * (W / 2 - 0.2), 0.004, 0]} rotation={[-Math.PI / 2, 0, Math.PI / 2]} material={matHalo}>
+            <planeGeometry args={[L, 0.4]} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+}
+
+// Ombres simulées : bandes transparentes, sombres en bas de la texture, nulles en haut.
+function Ombres({ dims }) {
+  const { largeur: W, hauteur: H, longueur: L } = dims;
+  const degrade = useJetable(() => textureCanvas(4, 128, (g, w, h) => {
+    const d = g.createLinearGradient(0, h, 0, 0);
+    d.addColorStop(0, '#fff');
+    d.addColorStop(1, '#000');
+    g.fillStyle = d;
+    g.fillRect(0, 0, w, h);
+  }), []);
+  const mat = useJetable(() => new THREE.MeshBasicMaterial({
+    color: '#05040a', alphaMap: degrade, transparent: true, opacity: 0.5, depthWrite: false,
+  }), [degrade]);
+  return (
+    <group>
+      {/* haut des murs, sous le plafond */}
+      {[-1, 1].map((cote) => (
+        <mesh key={cote} position={[cote * (W / 2 - 0.004), H - 0.45, 0]} rotation={[0, -cote * Math.PI / 2, Math.PI]} material={mat}>
+          <planeGeometry args={[L, 0.9]} />
+        </mesh>
+      ))}
+      <mesh position={[0, H - 0.45, -L / 2 + 0.004]} rotation-z={Math.PI} material={mat}>
+        <planeGeometry args={[W, 0.9]} />
+      </mesh>
+    </group>
+  );
+}
+
 /* ------------------------------------------------------------------ décor */
 
 // Brouillard violet nuit, assez présent : le fond du couloir se perd dans la pénombre.
@@ -178,4 +284,4 @@ function Decor({ dims, style: s }) {
   return <fog attach="fog" args={[s.couleurFond, 5, dims.longueur + 4]} />;
 }
 
-export default { style, Murs, Sol, Plafond, Decor };
+export default { style, Murs, Sol, Plafond, Eclairage, Decor };
