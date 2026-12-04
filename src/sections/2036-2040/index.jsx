@@ -1,9 +1,11 @@
 // 2036–2040 : « la salle abandonnée ». La salle de contrôle de 2031, en ruine ; seule l'IA fonctionne encore.
-// Étapes faites : ambiance, structure, éclairage, décor (decor.jsx, decor-ia.jsx), cadres (cadre.jsx). Le reste vient encore du moteur (src/moteur/defauts.jsx).
+// Étapes faites : ambiance, structure, éclairage, décor (decor.jsx, decor-ia.jsx), cadres (cadre.jsx),
+// cartes (placement.json), sas abîmé (porte.jsx). Le reste vient encore du moteur (src/moteur/defauts.jsx).
 import * as THREE from 'three';
 import { textureCanvas, useJetable } from '../../moteur/outils';
 import { Cadre } from './cadre';
 import { Decor } from './decor';
+import { Porte } from './porte';
 import { MUR_ECRANS, PANNEAUX_TOMBES, RAMPE, RAMPE_TOMBEE, TROUS_MURS, TROUS_PLAFOND, sourcesDuJour } from './mesures';
 
 const style = {
@@ -462,4 +464,4 @@ function Ombres({ dims }) {
   );
 }
 
-export default { style, Murs, Sol, Plafond, Eclairage, Decor, Cadre };
+export default { style, Murs, Sol, Plafond, Eclairage, Decor, Cadre, Porte };
