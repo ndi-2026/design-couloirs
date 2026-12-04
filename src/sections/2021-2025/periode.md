@@ -69,7 +69,7 @@ Aucune image pour l'instant. Idées à chercher :
 ## État
 
 - [ ] Brief validé (periode.md + moodboard)
-- [ ] ambiance
+- [x] ambiance
 - [ ] structure
 - [ ] eclairage
 - [ ] decor
