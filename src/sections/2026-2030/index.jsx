@@ -1,12 +1,14 @@
 // 2026–2030 : « le musée qui décide pour vous », en néo-Frutiger Aero futuriste. L'utopie éco-tech
 // brillante : laque blanche, grandes vitres ouvertes sur une ville verte, sol nacré, verrière sur un ciel parfait.
-// Étapes faites : ambiance, structure, éclairage, décor (decor.jsx, porte.jsx), cadres (cadre.jsx).
+// Étapes : ambiance, structure, éclairage, décor (decor.jsx, porte.jsx), cadres (cadre.jsx),
+// cartes (placement.json), transition (transition.jsx).
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { textureCanvas, useJetable } from '../../moteur/outils';
 import { Decor } from './decor';
 import { Porte } from './porte';
 import { Cadre } from './cadre';
+import { Transition } from './transition';
 import { BANDE, GORGE, LINTEAU, TRAVERSE, TRUMEAU, VERRIERE, zones } from './mesures';
 
 const style = {
@@ -335,4 +337,4 @@ function Lueurs({ dims, style: s }) {
   );
 }
 
-export default { style, Murs, Sol, Plafond, Eclairage, Decor, Cadre, Porte };
+export default { style, Murs, Sol, Plafond, Eclairage, Decor, Cadre, Porte, Transition };

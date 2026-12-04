@@ -64,7 +64,8 @@ Comme en 2021–2025, pour la continuité : réparties régulièrement sur toute
 
 ## Transition d'entrée
 
-« Je m'en occupe » (`transition.jsx`, environ 2,5 s). Fond de ciel bleu avec des bulles. Une fenêtre de notification en verre façon Vista arrive : « Votre visite 2026–2030 est prête ». L'interrupteur « Accepter » passe sur oui tout seul, avant qu'on ait pu cliquer. Fondu vers le couloir.
+« L'ascenseur de verre » (`transition.jsx`, environ 2,5 s, option choisie par l'équipe). Deux portes de verre dépoli aqua, les mêmes que la porte coulissante de la salle, se referment sur l'écran. Pendant la montée, des bandes de lumière défilent derrière le verre, floues de vitesse, et un fin afficheur d'étage indique l'année qui défile. En bas, une petite pilule de verre affiche une seconde « Préférences appliquées automatiquement ✓ » : on n'a rien demandé. La cabine ralentit, et les portes s'ouvrent sur le couloir. En marche arrière, la cabine descend.
+(Abandonnés après essai : « Je m'en occupe », avec une notification Vista, trop « fenêtre XP » ; la traversée de nuages dessinés, trop « anime ».)
 
 ## Moodboard
 
@@ -82,4 +83,4 @@ Aucune image (choix assumé). Références pour se repérer :
 - [x] decor
 - [x] cadres
 - [x] cartes
-- [ ] transition
+- [x] transition
