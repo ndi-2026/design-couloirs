@@ -109,7 +109,8 @@ C'est la scène qui décide où vont ses cartes, pas les cartes. Une période pe
 }
 ```
 
-- `mur` : `"gauche"` ou `"droite"`.
+- `mur` : `"gauche"` ou `"droite"`, ou `"libre"` pour poser une carte ailleurs que sur un mur (pupitre, socle…) :
+  `{ "mur": "libre", "position": [x, y, z], "rotation": [rx, ry, rz], "recul": 2.6 }`. `position` : centre du cadre (m), repère du couloir ; `rotation` (facultatif) : angles d'Euler en radians, défaut face à l'entrée ; `recul` (facultatif) : distance de la caméra au clic, le long de la normale du cadre. Exemple : `2046-2046`.
 - `z` : de `0` (début de la zone d'exposition, côté entrée) à `1` (fin, côté porte). La zone exclut 4,5 m après le point de vue de départ et 3 m devant la porte.
 - Les cartes sont rangées dans les emplacements **par année, puis par id** : l'entrée n°1 reçoit la carte la plus ancienne.
 - Facultatif : sans fichier, ou sans entrée pour le nombre de cartes reçu, les dispositions par défaut de `moteur/placement.js` s'appliquent. Une entrée invalide est ignorée avec un avertissement ; au-delà de 6 cartes, disposition automatique.
