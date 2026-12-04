@@ -31,6 +31,3 @@
   font-size: 15px; color: #6b6a78; transition: opacity .2s; }
 .gen-barre { display: block; width: 100%; height: 6px; border-radius: 3px; background: #e3e2ea; overflow: hidden; }
 .gen-barre i { display: block; height: 100%; background: linear-gradient(90deg, #7b5cff, #3d8bff, #ff9a6b); }
-
-/* Bruit de diffusion : petit canvas étiré en gros pixels nets. */
-.gen-bruit { grid-area: 1 / 1; width: 100vw; height: 100vh; image-rendering: pixelated; }
