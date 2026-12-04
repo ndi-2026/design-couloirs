@@ -50,18 +50,18 @@ Structure : **palais du régime, construit par et pour les machines**. Une galer
 - au centre, un **convoyeur** strié, bordé de rails à filet rouge, qui défile lentement vers la porte : le visiteur n'est pas reçu, il est acheminé. Il remplace le tapis d'honneur prévu au départ.
 Objets, toujours hors de la zone des cadres :
 - **Bannières** : deux grandes bannières rouges à pointe encadrent la porte sur le mur du fond, avec l'emblème de Fable Omega (un œil géométrique, comme un iris mécanique d'objectif, dessin original).
-- **Robots sentinelles** : une seule paire d'humanoïdes élancés au premier plan, devant la première colonne, au garde-à-vous. Ils mesurent 1,6 m pour ne pas masquer les premiers cadres. Leur tête lisse est barrée d'une fente rouge et se tourne lentement vers le joueur.
+- Pas de robots humanoïdes : des sentinelles ont été essayées puis retirées (trop « gentilles », puis trop caricaturales). La présence des machines passe par l'Œil, le scanner, les bras, les drones, les colonnes de calcul et le convoyeur.
 - **L'Œil de Fable Omega** : l'emblème prend vie au-dessus de la porte, là où convergent les câbles. Ses lames rouges tournent lentement et sa pupille suit le joueur.
 - **Scanner laser** : un plan laser rouge balaie régulièrement le couloir de bout en bout, comme une inspection automatique.
-- **Bras robotiques** : des bras articulés suspendus au plafond pivotent lentement vers le joueur, comme pour l'inspecter.
-- **Drones de surveillance** : quelques petits drones à œil rouge flottent sous le plafond et patrouillent.
+- **Bras robotiques** : deux bras articulés suspendus au plafond, en quinconce, pivotent vers le joueur. Ils finissent par une pince qui s'ouvre lentement puis claque.
+- **Drones de surveillance** : trois drones armés (coque noircie, œil rouge qui pulse, canon sous le ventre) patrouillent en boucle sous le plafond, l'œil tourné vers le joueur.
 - **Langage machine** : les inscriptions mélangent texte et code (hexadécimal, identifiants, journaux système qui défilent). La salle n'est pas faite pour être lue par des humains.
 - **Traces de l'humanité**, dans la zone d'entrée, pour qu'on comprenne tout de suite où on est :
   - quatre capsules vides le long des murs, vitre ouverte (« CAPSULE 08-0n · VIDE ») ;
   - un compteur officiel « Humains actifs : 0 » ;
   - un panneau fléché « ← Transfert · fermes biologiques », la flèche vers la porte.
   C'est un texte décoratif, pas le contenu des cartes.
-- **Animations** : la tête des sentinelles, la pupille de l'Œil, les bras, les drones, le scanner, le convoyeur et les LED de calcul, sur la respiration lente des néons rouges.
+- **Animations** : la pupille et l'iris de l'Œil, les bras, les drones, le scanner (balayage de 5 s, pause de 3 s), le convoyeur, les LED de calcul et les journaux qui défilent, sur la respiration lente des néons rouges.
 - Pas de propagande écrite en dehors de ces traces (affiches et slogans écartés).
 
 **Porte de l'Œil** (vers la salle finale) : une porte monumentale en deux battants, encadrée par l'Œil de Fable Omega, qui s'ouvre en son centre quand on clique. On entre « chez lui ». Elle ne dévoile rien de la salle finale.
@@ -90,7 +90,7 @@ Aucune image pour l'instant. Idées à chercher :
 - [x] ambiance
 - [x] structure
 - [x] eclairage
-- [ ] decor
+- [x] decor
 - [ ] cadres
 - [ ] cartes
 - [ ] transition

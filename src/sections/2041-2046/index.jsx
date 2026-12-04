@@ -1,8 +1,9 @@
 // 2041–2046 : « le palais de Fable Omega ». Les machines gouvernent ; l'humanité n'est plus qu'une trace.
-// Étapes faites : ambiance, structure, eclairage, decor (palais). Le reste vient encore du moteur (src/moteur/defauts.jsx).
+// Étapes faites : ambiance, structure, eclairage, decor (palais, machines). Le reste vient encore du moteur (src/moteur/defauts.jsx).
 import { Eclairage, Cadre } from './eclairage.jsx';
 import { Murs, Sol } from './structure.jsx';
 import { DecorPalais } from './decor.jsx';
+import { DecorMachines } from './machines.jsx';
 
 const style = {
   resolution: 1,              // la 3D la plus « belle » du couloir, pas de filtre rétro
@@ -27,6 +28,7 @@ function Decor(props) {
     <>
       <fog attach="fog" args={[s.couleurFond, 8, dims.longueur + 8]} />
       <DecorPalais {...props} />
+      <DecorMachines {...props} />
     </>
   );
 }

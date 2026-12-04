@@ -1,12 +1,11 @@
 // Décor de 2041–2046, première passe : le palais.
 // Bannières du régime autour de la porte, l'Œil de Fable Omega qui suit le joueur,
-// une paire de sentinelles humanoïdes au premier plan, capsules humaines vides à l'entrée.
+// capsules humaines vides à l'entrée.
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { textureCanvas, texteTexture, useJetable } from '../../moteur/outils.js';
 import { dessinerEmbleme, PROPORTIONS } from './embleme.js';
-import { travees, PILASTRE } from './mesures.js';
 
 const tmp = new THREE.Vector3();
 
@@ -133,64 +132,6 @@ function Oeil({ dims, style: s }) {
   );
 }
 
-/* ------------------------------------------------------------------ sentinelles */
-
-// Humanoïde élancé de 2,3 m, sans visage : une tête lisse barrée d'une fente rouge.
-// Il est dessiné face à +z ; seule sa tête tourne vers le joueur.
-function Sentinelle({ position, rotationY, echelle = 1, style: s }) {
-  const corps = useRef();
-  const tete = useRef();
-  useFrame(({ camera }, dt) => {
-    if (!corps.current || !tete.current) return;
-    corps.current.worldToLocal(tmp.copy(camera.position));
-    const cible = THREE.MathUtils.clamp(Math.atan2(tmp.x, tmp.z), -1.1, 1.1);
-    tete.current.rotation.y += (cible - tete.current.rotation.y) * (1 - Math.exp(-dt * 2.5));
-  });
-  const acier = <meshStandardMaterial color="#8a8a94" metalness={0.2} roughness={0.35} />;
-  const sombre = <meshStandardMaterial color="#45454c" metalness={0.2} roughness={0.45} />;
-  return (
-    <group ref={corps} position={position} rotation-y={rotationY} scale={echelle}>
-      {/* Jambes. */}
-      {[-0.11, 0.11].map((x) => (
-        <group key={x}>
-          <mesh position={[x, 0.5, 0]}><cylinderGeometry args={[0.05, 0.035, 1, 10]} />{sombre}</mesh>
-          <mesh position={[x, 0.03, 0.04]}><boxGeometry args={[0.1, 0.06, 0.2]} />{acier}</mesh>
-        </group>
-      ))}
-      {/* Bassin, torse effilé, épaules. */}
-      <mesh position-y={1.05}><boxGeometry args={[0.3, 0.14, 0.16]} />{acier}</mesh>
-      <mesh position-y={1.45}><cylinderGeometry args={[0.2, 0.12, 0.7, 12]} />{acier}</mesh>
-      <mesh position-y={1.84}><boxGeometry args={[0.52, 0.09, 0.18]} />{sombre}</mesh>
-      {/* Bras le long du corps : garde-à-vous. */}
-      {[-0.27, 0.27].map((x) => (
-        <mesh key={x} position={[x, 1.38, 0]}><cylinderGeometry args={[0.035, 0.03, 0.9, 8]} />{sombre}</mesh>
-      ))}
-      {/* Cou et tête. */}
-      <mesh position-y={1.95}><cylinderGeometry args={[0.035, 0.045, 0.14, 8]} />{sombre}</mesh>
-      <group ref={tete} position-y={2.12}>
-        <mesh scale={[0.13, 0.2, 0.15]}><sphereGeometry args={[1, 24, 16]} />{acier}</mesh>
-        {/* Fente lumineuse. */}
-        <mesh position={[0, 0.02, 0.135]}>
-          <boxGeometry args={[0.15, 0.022, 0.03]} />
-          <meshStandardMaterial color="#000" emissive={s.couleurRougeVif} emissiveIntensity={3} toneMapped={false} />
-        </mesh>
-      </group>
-    </group>
-  );
-}
-
-function Sentinelles({ dims, style: s }) {
-  const { largeur: W, longueur: L } = dims;
-  const { pilastres } = travees(L);
-  const x = W / 2 - PILASTRE.saillie - 0.28;
-  // Une seule paire, au premier plan : devant la colonne la plus proche de l'entrée.
-  // Réduite (1,6 m) pour ne pas masquer les premiers cadres depuis le point de vue de départ.
-  const z = pilastres[0];
-  return [-1, 1].map((cote) => (
-    <Sentinelle key={cote} position={[cote * x, 0, z]} rotationY={-cote * Math.PI / 2} echelle={0.7} style={s} />
-  ));
-}
-
 /* ------------------------------------------------------------------ capsules */
 
 // Capsule de prélèvement vide : socle, coque arrière d'acier, vitre avant ouverte sur sa charnière.
@@ -284,7 +225,6 @@ export function DecorPalais(props) {
     <>
       <Bannieres {...props} />
       <Oeil {...props} />
-      <Sentinelles {...props} />
       <Capsules {...props} />
       <Inscriptions {...props} />
     </>
