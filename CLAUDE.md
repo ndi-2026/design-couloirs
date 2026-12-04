@@ -12,6 +12,7 @@ Spec du projet : `sujet.md`. Procédure humaine : `WORKFLOW.md`. Contrat techniq
 
 - **Une seule petite étape à la fois**, puis montrer le résultat et attendre la validation de l'utilisateur. Ne jamais enchaîner plusieurs étapes sans validation.
 - Pour une scène, toujours partir de `periode.md` et des images de `moodboard/`. Si le brief est incomplet ou ambigu pour l'étape demandée, poser des questions plutôt qu'inventer.
+- **Scènes à partir de 2026 (2026-2030 → 2041-2046)** : ces années sont inventées, le design doit suivre le lore des cartes (`cartes/cartes-v2.json`, résumé dans `LORE.md`). Décor, ambiance et transition ne doivent pas contredire ce que racontent les cartes de la période. En cas de conflit entre le brief et le lore, le signaler et demander plutôt que trancher.
 - Ne modifier que le dossier de la scène en cours. **Ne pas toucher à `src/moteur/` sans accord explicite** ; si une scène a besoin d'une capacité du moteur, s'arrêter et la proposer comme changement séparé.
 - Toute nouvelle option du moteur doit avoir une valeur par défaut, pour ne casser aucune autre scène.
 - Réutiliser les outils de `src/moteur/outils.js` (`textureCanvas`, `pixeliser`, `appliquerPS1`, `texteTexture`, `useJetable`) et les morceaux par défaut de `src/moteur/defauts.jsx` avant d'écrire du neuf.
