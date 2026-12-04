@@ -1,8 +1,12 @@
-// 2026–2030 : « le musée qui décide pour vous », en néo-Frutiger Aero. L'utopie éco-tech brillante :
-// laque blanche, verre aqua, sol nacré, verrière ouverte sur un ciel parfait (trop parfait).
-// Étapes faites : ambiance, structure, éclairage. Le reste (cadres, porte, décor) vient encore du moteur.
+// 2026–2030 : « le musée qui décide pour vous », en néo-Frutiger Aero futuriste. L'utopie éco-tech
+// brillante : laque blanche, grandes vitres ouvertes sur une ville verte, sol nacré, verrière sur un ciel parfait.
+// Étapes faites : ambiance, structure, éclairage, décor (decor.jsx, porte.jsx). Les cadres viennent encore du moteur.
+import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { textureCanvas, useJetable } from '../../moteur/outils';
+import { Decor } from './decor';
+import { Porte } from './porte';
+import { BANDE, GORGE, LINTEAU, TRAVERSE, TRUMEAU, VERRIERE, zones } from './mesures';
 
 const style = {
   resolution: 0.9,            // pas de filtre rétro (écart volontaire avec le JSON : 0.8 + filtreRetro 0.2)
@@ -20,11 +24,6 @@ const style = {
   couleurTexte: '#0b3c5d',         // texte, curseur
 };
 
-// Mesures de la scène (m).
-const GORGE = 0.45;                         // rayon de l'arrondi entre murs et plafond
-const BANDE = { hauteur: 0.95, avance: 0.03 }; // bande de verre aqua au bas des murs
-const VERRIERE = { marge: 0.35, fondMarge: 1 };  // ouverture du plafond : retrait depuis les gorges et les bouts
-const PASSAGE = 1.9;                        // vide laissé autour de la porte (1,6 m) sur le mur du fond
 const e = 0.004;                            // décollement des surfaces superposées
 
 /* ------------------------------------------------------------------ textures */
@@ -68,12 +67,14 @@ function dessinCiel(s) {
       const cx = w * (0.15 + Math.random() * 0.7), cy = (n + 0.5) * (h / 9) + (Math.random() - 0.5) * 30;
       for (let i = 0; i < 7; i++) {
         const x = cx + (Math.random() - 0.5) * w * 0.25, y = cy + (Math.random() - 0.5) * 40, r = 18 + Math.random() * 30;
-        const nuage = g.createRadialGradient(x, y, 0, x, y, r);
-        nuage.addColorStop(0, 'rgba(255,255,255,0.9)');
-        nuage.addColorStop(0.6, 'rgba(255,255,255,0.55)');
-        nuage.addColorStop(1, 'rgba(255,255,255,0)');
-        g.fillStyle = nuage;
-        g.fillRect(x - r, y - r, r * 2, r * 2);
+        for (const dy of [-h, 0, h]) {   // raccord haut/bas : le ciel défile en boucle
+          const nuage = g.createRadialGradient(x, y + dy, 0, x, y + dy, r);
+          nuage.addColorStop(0, 'rgba(255,255,255,0.9)');
+          nuage.addColorStop(0.6, 'rgba(255,255,255,0.55)');
+          nuage.addColorStop(1, 'rgba(255,255,255,0)');
+          g.fillStyle = nuage;
+          g.fillRect(x - r, y + dy - r, r * 2, r * 2);
+        }
       }
     }
   };
@@ -121,8 +122,12 @@ function useLaque(couleur) {
   return useJetable(() => new THREE.MeshPhysicalMaterial({ color: couleur, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.1 }), [couleur]);
 }
 
+// Murs : laque blanche, bandeau de fenêtres dépolies au-dessus des cadres sur toute la longueur,
+// mur du fond vitré autour de la porte.
+// Chaque ouverture est cernée de boudins laqués : rien de pointu.
 function Murs({ dims, style: s }) {
   const { largeur: W, hauteur: H, longueur: L } = dims;
+  const Z = zones(dims);
   const laque = useLaque(s.couleurMurs);
   const matGorge = useJetable(() => {
     const m = laque.clone();
@@ -133,41 +138,94 @@ function Murs({ dims, style: s }) {
   const matVerre = useJetable(() => new THREE.MeshPhysicalMaterial({
     map: texVerre, roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.9,
   }), [texVerre]);
+  // Verre dépoli : la transmission rugueuse floute tout ce qui est derrière. On ne voit du dehors
+  // que ses couleurs (ciel, verdure, blanc des tours), jamais les formes. Le vernis garde un reflet net.
+  const matVitre = useJetable(() => new THREE.MeshPhysicalMaterial({
+    color: '#f2fdff', transmission: 1, roughness: 0.6, thickness: 0.05, ior: 1.3,
+    clearcoat: 1, clearcoatRoughness: 0.05, side: THREE.DoubleSide,
+  }), []);
   const matChrome = useJetable(() => new THREE.MeshStandardMaterial({ color: '#e8f4fa', roughness: 0.15, metalness: 0.9 }), []);
-  const largeurCote = (W - PASSAGE) / 2;
-  const yBande = BANDE.hauteur / 2;
+  const matBoudin = useLaque('#ffffff');
+
+  const elements = [];
+  let n = 0;
+  // Plan sur un mur latéral (de z0 à z1, de y0 à y1), tourné vers l'intérieur.
+  const pan = (cote, z0, z1, y0, y1, mat, retrait = 0) => elements.push(
+    <mesh key={n++} position={[cote * (W / 2 - retrait), (y0 + y1) / 2, (z0 + z1) / 2]} rotation-y={-cote * Math.PI / 2} material={mat}>
+      <planeGeometry args={[z1 - z0, y1 - y0]} />
+    </mesh>,
+  );
+  // Boudins laqués : le long du couloir (à hauteur y) ou debout (à l'abscisse z).
+  const R = 0.05;
+  const boudinZ = (cote, y, z0, z1) => elements.push(
+    <mesh key={n++} position={[cote * (W / 2 - R * 0.6), y, (z0 + z1) / 2]} rotation-x={Math.PI / 2} material={matBoudin}>
+      <cylinderGeometry args={[R, R, z1 - z0 + 2 * R, 16]} />
+    </mesh>,
+  );
+  const boudinY = (cote, z, y0, y1) => elements.push(
+    <mesh key={n++} position={[cote * (W / 2 - R * 0.6), (y0 + y1) / 2, z]} material={matBoudin}>
+      <cylinderGeometry args={[R, R, y1 - y0, 16]} />
+    </mesh>,
+  );
+
+  const [z0, z1] = Z.longueur, [b0, b1] = Z.bandeau;
+  for (const cote of [-1, 1]) {
+    // Mur plein sous le bandeau et au-dessus, trumeaux aux deux bouts, vitres dépolies du bandeau.
+    pan(cote, -L / 2, L / 2, 0, b0, laque);
+    pan(cote, -L / 2, L / 2, b1, Z.haut, laque);
+    pan(cote, z1, L / 2, b0, b1, laque);
+    pan(cote, -L / 2, z0, b0, b1, laque);
+    pan(cote, z0, z1, b0, b1, matVitre);
+    // Bande de verre aqua et sa rampe chromée, sur toute la longueur.
+    pan(cote, -L / 2, L / 2, 0, BANDE.hauteur, matVerre, BANDE.avance);
+    elements.push(
+      <mesh key={n++} position={[cote * (W / 2 - BANDE.avance), BANDE.hauteur + 0.02, 0]} rotation-x={Math.PI / 2} material={matChrome}>
+        <cylinderGeometry args={[0.025, 0.025, L, 12]} />
+      </mesh>,
+    );
+    // Cadre du bandeau : deux traverses et des montants réguliers.
+    boudinZ(cote, b0, z0, z1);
+    boudinZ(cote, b1, z0, z1);
+    const nb = Math.max(2, Math.round((z1 - z0) / 1.6));
+    for (let i = 0; i <= nb; i++) boudinY(cote, z0 + i * (z1 - z0) / nb, b0, b1);
+  }
+
+  // Mur du fond : trumeau plein qui porte la porte, vitré tout autour.
+  const zf = -L / 2;
+  const panFond = (x0, x1, y0, y1, mat) => elements.push(
+    <mesh key={n++} position={[(x0 + x1) / 2, (y0 + y1) / 2, zf]} material={mat}>
+      <planeGeometry args={[x1 - x0, y1 - y0]} />
+    </mesh>,
+  );
+  panFond(-TRUMEAU, TRUMEAU, 0, LINTEAU, laque);
+  panFond(-TRUMEAU, TRUMEAU, LINTEAU, H, matVitre);
+  for (const cote of [-1, 1]) {
+    const [x0, x1] = cote < 0 ? [-W / 2, -TRUMEAU] : [TRUMEAU, W / 2];
+    panFond(x0, x1, 0, H, matVitre);
+    elements.push(
+      <mesh key={n++} position={[cote * TRUMEAU, H / 2, zf + R * 0.6]} material={matBoudin}>
+        <cylinderGeometry args={[R, R, H, 16]} />
+      </mesh>,
+      <mesh key={n++} position={[(x0 + x1) / 2, TRAVERSE, zf + R * 0.6]} rotation-z={Math.PI / 2} material={matBoudin}>
+        <cylinderGeometry args={[R, R, x1 - x0, 16]} />
+      </mesh>,
+    );
+  }
+  elements.push(
+    <mesh key={n++} position={[0, LINTEAU, zf + R * 0.6]} rotation-z={Math.PI / 2} material={matBoudin}>
+      <cylinderGeometry args={[R, R, 2 * TRUMEAU, 16]} />
+    </mesh>,
+  );
 
   return (
     <group>
+      {elements}
       {[-1, 1].map((cote) => (
-        <group key={cote}>
-          <mesh position={[cote * W / 2, H / 2, 0]} rotation-y={-cote * Math.PI / 2} material={laque}>
-            <planeGeometry args={[L, H]} />
-          </mesh>
-          {/* gorge arrondie entre le mur et le plafond */}
-          <mesh position={[cote * (W / 2 - GORGE), H - GORGE, 0]} rotation-x={Math.PI / 2} material={matGorge}>
-            <cylinderGeometry args={[GORGE, GORGE, L, 24, 1, true, cote > 0 ? Math.PI / 2 : Math.PI, Math.PI / 2]} />
-          </mesh>
-          {/* bande de verre aqua et son boudin chromé */}
-          <mesh position={[cote * (W / 2 - BANDE.avance), yBande, 0]} rotation-y={-cote * Math.PI / 2} material={matVerre}>
-            <planeGeometry args={[L, BANDE.hauteur]} />
-          </mesh>
-          <mesh position={[cote * (W / 2 - BANDE.avance), BANDE.hauteur + 0.02, 0]} rotation-x={Math.PI / 2} material={matChrome}>
-            <cylinderGeometry args={[0.025, 0.025, L, 12]} />
-          </mesh>
-          {/* mur du fond : bande de part et d'autre de la porte */}
-          <mesh position={[cote * (PASSAGE / 2 + largeurCote / 2), yBande, -L / 2 + BANDE.avance]} material={matVerre}>
-            <planeGeometry args={[largeurCote, BANDE.hauteur]} />
-          </mesh>
-          <mesh position={[cote * (PASSAGE / 2 + largeurCote / 2), BANDE.hauteur + 0.02, -L / 2 + BANDE.avance]}
-            rotation-z={Math.PI / 2} material={matChrome}>
-            <cylinderGeometry args={[0.025, 0.025, largeurCote, 12]} />
-          </mesh>
-        </group>
+        // gorge arrondie entre le mur et le plafond
+        <mesh key={cote} position={[cote * (W / 2 - GORGE), H - GORGE, 0]} rotation-x={Math.PI / 2} material={matGorge}>
+          <cylinderGeometry args={[GORGE, GORGE, L, 24, 1, true, cote > 0 ? Math.PI / 2 : Math.PI, Math.PI / 2]} />
+        </mesh>
       ))}
-      <mesh position={[0, H / 2, -L / 2]} material={laque}>
-        <planeGeometry args={[W, H]} />
-      </mesh>
       <mesh position={[0, H / 2, L / 2]} rotation-y={Math.PI} material={laque}>
         <planeGeometry args={[W, H]} />
       </mesh>
@@ -195,7 +253,15 @@ function Plafond({ dims, style: s }) {
   const laque = useLaque(s.couleurPlafond);
   const largeurV = W - 2 * (GORGE + VERRIERE.marge);
   const longueurV = L - 2 * VERRIERE.fondMarge;
-  const texCiel = useJetable(() => textureLisse(textureCanvas(256, 1024, dessinCiel(s))), [s]);
+  const texCiel = useJetable(() => {
+    const tex = textureLisse(textureCanvas(256, 1024, dessinCiel(s)));
+    tex.wrapT = THREE.RepeatWrapping;
+    return tex;
+  }, [s]);
+  // Les nuages dérivent lentement vers l'entrée.
+  useFrame((_, dt) => {
+    texCiel.offset.y = (texCiel.offset.y + Math.min(dt, 0.1) * 0.004) % 1;
+  });
   // Le ciel brille de lui-même et ignore le brouillard : c'est une ouverture (ou un écran ?).
   const matCiel = useJetable(() => new THREE.MeshBasicMaterial({ map: texCiel, toneMapped: false, fog: false }), [texCiel]);
   const matChrome = useJetable(() => new THREE.MeshStandardMaterial({ color: '#f2f8fb', roughness: 0.2, metalness: 0.6 }), []);
@@ -248,41 +314,24 @@ function Eclairage({ dims, style: s }) {
   );
 }
 
-// Lueurs simulées (plans additifs) : la lumière du ciel qui lave les gorges et le haut des murs,
-// et la bande de verre qui rayonne un peu sur le sol.
+// Lueur simulée (plan additif) : la bande de verre aqua rayonne un peu sur le sol.
 function Lueurs({ dims, style: s }) {
-  const { largeur: W, hauteur: H, longueur: L } = dims;
+  const { largeur: W, longueur: L } = dims;
   const degrade = useDegrade();
-  const lueur = (couleur, opacite) => new THREE.MeshBasicMaterial({
-    color: couleur, alphaMap: degrade, transparent: true, opacity: opacite,
+  const matSol = useJetable(() => new THREE.MeshBasicMaterial({
+    color: s.verre[0], alphaMap: degrade, transparent: true, opacity: 0.18,
     blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
-  });
-  const matHautMur = useJetable(() => lueur('#d8f1ff', 0.35), [degrade]);
-  const matSol = useJetable(() => lueur(s.verre[0], 0.18), [degrade, s]);
+  }), [degrade, s]);
 
   return (
     <group>
       {[-1, 1].map((cote) => (
-        <group key={cote}>
-          {/* haut du mur, sous la gorge : brillant en haut, s'efface vers le bas */}
-          <mesh position={[cote * (W / 2 - e), H - GORGE - 0.5, 0]} rotation={[0, -cote * Math.PI / 2, Math.PI]} material={matHautMur}>
-            <planeGeometry args={[L, 1]} />
-          </mesh>
-          {/* reflet aqua de la bande de verre sur le sol */}
-          <mesh position={[cote * (W / 2 - 0.4), e, 0]} rotation={[-Math.PI / 2, 0, cote * Math.PI / 2]} material={matSol}>
-            <planeGeometry args={[L, 0.8]} />
-          </mesh>
-        </group>
+        <mesh key={cote} position={[cote * (W / 2 - 0.4), e, 0]} rotation={[-Math.PI / 2, 0, cote * Math.PI / 2]} material={matSol}>
+          <planeGeometry args={[L, 0.8]} />
+        </mesh>
       ))}
     </group>
   );
 }
 
-/* ------------------------------------------------------------------ décor */
-
-// Pour l'instant, le décor se limite au brouillard bleu ciel : léger, il adoucit seulement le fond.
-function Decor({ dims, style: s }) {
-  return <fog attach="fog" args={[s.couleurFond, 9, dims.longueur + 14]} />;
-}
-
-export default { style, Murs, Sol, Plafond, Eclairage, Decor };
+export default { style, Murs, Sol, Plafond, Eclairage, Decor, Porte };

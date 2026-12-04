@@ -10,7 +10,7 @@ Première période inventée : le design suit le lore des cartes (`cartes/cartes
 - la fusion nucléaire, juste avant un « effondrement mondial ».
 Les inventeurs signent désormais « X feat. IA ». L'IA reste aimable et serviable, mais c'est elle qui prend la main.
 
-Thème visuel : **le retour du Frutiger Aero** (néo-Aero). Comme chaque scène reprend l'esthétique de son époque (skeuomorphisme en 2011–2015, rose millennial en 2016–2020, galerie blanche « IA » en 2021–2025), celle-ci reprend la tendance qui revient vraiment en 2025–2026 : l'esthétique brillante de Windows Vista et 7 (2004–2013), avec du verre, des bulles, de l'eau, un ciel bleu et de l'herbe verte. La technologie y apparaît en alliée de la nature. C'est l'utopie éco-tech par excellence, et dans le lore c'est **la dernière fois** qu'elle y croit : Plastibio, la fusion propre. Une utopie trop lisse pour être vraie, juste avant l'effondrement.
+Thème visuel : **le retour du Frutiger Aero** (néo-Aero), dans une version aqua futuriste plutôt que « bureau Windows ». Comme chaque scène reprend l'esthétique de son époque (skeuomorphisme en 2011–2015, rose millennial en 2016–2020, galerie blanche « IA » en 2021–2025), celle-ci reprend la tendance qui revient vraiment en 2025–2026 : l'esthétique brillante de Windows Vista et 7 (2004–2013), avec du verre, des bulles, de l'eau, un ciel bleu et de l'herbe verte. La technologie y apparaît en alliée de la nature. C'est l'utopie éco-tech par excellence, et dans le lore c'est **la dernière fois** qu'elle y croit : Plastibio, la fusion propre. Une utopie trop lisse pour être vraie, juste avant l'effondrement.
 
 ## Ce qu'on veut faire ressentir
 
@@ -46,16 +46,16 @@ Cinquième marche sur huit. La qualité monte encore et les matériaux deviennen
 
 ## Décor
 
-Structure : une galerie « aero » lumineuse. Murs laqués blancs, arrondis en gorge au plafond. Une bande de verre aqua court en bas des murs, avec un reflet brillant. Le sol est nacré et le plafond s'ouvre sur une grande **verrière en ciel** (dégradé bleu et nuages).
-Objets, toujours hors de la zone des cadres :
-- **Barre au sol** au début du couloir, version Aero : une bulle de notification en verre brillant, « C'est fait. Ne vous occupez de rien. ✓ ». Elle remplace la barre de prompt de 2021–2025 : on n'a plus besoin de taper.
-- **Bulles** de savon et de verre qui montent doucement dans l'air, avec un reflet irisé.
-- **Aquarium** : derrière la bande de verre, de l'eau et quelques poissons tropicaux qui passent.
-- **Herbe et plantes** en jardinières de verre : c'est la dernière salle où il reste du vert.
-- **Lumières qui anticipent** : la bande de verre s'illumine juste devant le joueur, avant qu'il arrive.
-- **Notifications polies** : de petites bulles brillantes près des cadres (« Recommandé pour vous », « Déjà ajouté à votre collection ✓ »). C'est un texte décoratif, pas le contenu des cartes.
-- **Écran d'état** au-dessus de la porte, façon gadget de bureau Vista : « Tout est sous contrôle », « 21 °C », « Confort optimal ».
-- **Fausse note unique** : de temps en temps, le ciel de la verrière se fige ou l'écran affiche « Accès suspendu » une fraction de seconde, puis tout revient comme si de rien n'était.
+Structure : une galerie aqua futuriste, lumineuse et ouverte. Murs laqués blancs, arrondis en gorge au plafond, et percés de **vitres en verre dépoli** (on ne voit du dehors que ses couleurs, jamais les formes) : un bandeau de fenêtres au-dessus des cadres sur toute la longueur, et le mur du fond vitré autour de la porte. Sous le bandeau, les murs latéraux restent pleins d'un bout à l'autre. Toutes les ouvertures sont cernées de boudins laqués blancs. Une bande de verre aqua court sous les cadres. Le sol est nacré et le plafond s'ouvre sur une **verrière en ciel** (dégradé bleu et nuages qui dérivent).
+Objets, toujours hors de la zone des cadres (options choisies par l'équipe) :
+- **Dehors, une ville éco-futuriste**, devinée seulement par ses couleurs à travers le verre dépoli : des tours blanches arrondies, vitrées d'aqua et couvertes de jardins en terrasses, des dômes de verre, un monorail, des éoliennes sur les collines, au-delà d'une pelouse parfaite. C'est l'utopie éco-tech qui y croit une dernière fois.
+- **Bonsaïs** de part et d'autre de la porte, sur des socles ronds en laque blanche : un tronc épais et tortueux, des branches en spirale terminées par des plateaux de feuillage taillés « en nuages », dans des pots plats émaillés aqua, avec du terreau et de la mousse. Dehors, sur la pelouse, poussent des ficus.
+- **Papillons morpho** bleus, et **feuilles** qui se détachent des bonsaïs et tombent en se balançant.
+- **Lumière qui anticipe**, discrète : la bande de verre s'éclaire là où la caméra va aller, et y arrive avant elle.
+- **Fausse note** : les feuilles et les papillons refont exactement le même trajet, en boucle, toutes les 20 s, avec le même petit saut au même endroit. Au bout d'un moment, on comprend que c'est un écran de veille. Il n'y a aucun texte.
+- **Porte coulissante** en verre dépoli aqua, dans un cadre de laque blanche aux coins arrondis, avec des poignées chromées et une fine ligne de lumière entre les battants. Au survol, les battants s'entrouvrent et la lumière passe. L'enseigne est un bandeau de verre aqua intégré en haut du cadre, où « SECTION SUIVANTE → » défile doucement.
+- **Notifications près des cadres** (« Recommandé pour vous », « Déjà ajouté à votre collection ✓ ») : à l'étape cadres. C'est un texte décoratif, pas le contenu des cartes.
+- Abandonnés après essai : les baies du sol au plafond sur les côtés, la fenêtre d'assistant façon Vista, les murs végétaux et la jauge au-dessus de la porte (trop « Windows XP »), des arbres stylisés en sphères de verre (pas assez réalistes), puis des ficus dans la salle (remplacés par les bonsaïs).
 
 ## Placement des cartes
 
@@ -78,7 +78,7 @@ Aucune image (choix assumé). Références pour se repérer :
 - [x] ambiance
 - [x] structure
 - [x] eclairage
-- [ ] decor
+- [x] decor
 - [ ] cadres
 - [ ] cartes
 - [ ] transition
