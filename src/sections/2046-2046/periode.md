@@ -65,4 +65,4 @@ Pas de moodboard (décision du 2026-12-04 : on teste directement). Références 
 - [x] decor
 - [x] cadres
 - [x] cartes
-- [ ] transition
+- [x] transition
