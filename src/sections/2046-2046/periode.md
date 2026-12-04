@@ -60,7 +60,7 @@ Pas de moodboard (décision du 2026-12-04 : on teste directement). Références 
 
 - [x] Brief validé (periode.md + moodboard)
 - [x] ambiance
-- [ ] structure
+- [x] structure
 - [ ] eclairage
 - [ ] decor
 - [ ] cadres

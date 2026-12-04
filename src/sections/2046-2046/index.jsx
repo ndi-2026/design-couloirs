@@ -1,5 +1,6 @@
 // 2046 : « la salle de Cronos ». Salle IX, après la porte de l'Œil : une salle noire, un pupitre, une carte.
-// Étapes faites : ambiance. Le reste vient encore du moteur (src/moteur/defauts.jsx).
+// Étapes faites : ambiance, structure. Le reste vient encore du moteur (src/moteur/defauts.jsx).
+import { Murs, Sol, Plafond } from './structure.jsx';
 
 const style = {
   resolution: 1,              // pas de filtre rétro, comme la salle VIII
@@ -19,4 +20,4 @@ function Decor() {
   return <fog attach="fog" args={[style.couleurFond, 2, 9]} />;
 }
 
-export default { style, Decor };
+export default { style, Murs, Sol, Plafond, Decor };
