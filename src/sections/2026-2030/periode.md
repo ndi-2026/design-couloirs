@@ -60,7 +60,7 @@ Objets, toujours hors de la zone des cadres (options choisies par l'équipe) :
 
 ## Placement des cartes
 
-Comme en 2021–2025, pour la continuité : réparties régulièrement sur toute la longueur, par paires face à face (gauche puis droite, dans l'ordre chronologique). À 3 et 5 cartes, quinconce. Avec 5 ou 6 cartes, allonger le couloir.
+Comme en 2021–2025, pour la continuité : réparties régulièrement sur toute la longueur, par paires face à face (gauche puis droite, dans l'ordre chronologique). À 3 et 5 cartes, quinconce (`placement.json`, identique à 2021–2025). Le couloir reste à 14 m même à 5 ou 6 cartes : la zone d'exposition (6,5 m) suffit pour trois cadres par mur.
 
 ## Transition d'entrée
 
@@ -81,5 +81,5 @@ Aucune image (choix assumé). Références pour se repérer :
 - [x] eclairage
 - [x] decor
 - [x] cadres
-- [ ] cartes
+- [x] cartes
 - [ ] transition
