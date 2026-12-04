@@ -33,7 +33,7 @@ Choix : après le palais rouge saturé, une **rupture totale**. Une salle noire 
 
 ## Décor
 
-- **Salle** : murs et plafond absents ou perdus dans le noir. On n'en devine pas les limites. Longueur : 10 m, plus courte que les autres salles.
+- **Salle** : murs et plafond absents ou perdus dans le noir. On n'en devine pas les limites. Longueur : 10 m, plus courte que les autres salles. Le pupitre est reculé d'environ 1 m depuis le centre (décision du 2026-12-04) : le marqueur de retour du moteur tombe au centre, il reste hors de la lumière.
 - **Pupitre** au centre : un lutrin sobre (pied fin, plateau incliné vers le visiteur) qui porte la carte.
 - **Projecteur** : fixé au plafond, au-dessus du pupitre. Son faisceau tombe droit vers le sol et découpe un disque de lumière autour du pupitre.
 - **Trou dans le sol**, au fond, à la place de la porte : une fosse rectangulaire aux bords nets, d'un noir plus profond que le reste. On la voit, mais on ne peut pas encore y tomber (la chute viendra plus tard, côté ndi-2026).
@@ -61,7 +61,7 @@ Pas de moodboard (décision du 2026-12-04 : on teste directement). Références 
 - [x] Brief validé (periode.md + moodboard)
 - [x] ambiance
 - [x] structure
-- [ ] eclairage
+- [x] eclairage
 - [ ] decor
 - [ ] cadres
 - [ ] cartes
