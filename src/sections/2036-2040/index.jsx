@@ -1,8 +1,8 @@
 // 2036–2040 : « la salle abandonnée ». La salle de contrôle de 2031, en ruine ; seule l'IA fonctionne encore.
-// Étapes faites : ambiance, structure. Le reste vient encore du moteur (src/moteur/defauts.jsx).
+// Étapes faites : ambiance, structure, éclairage. Le reste vient encore du moteur (src/moteur/defauts.jsx).
 import * as THREE from 'three';
 import { textureCanvas, useJetable } from '../../moteur/outils';
-import { MUR_ECRANS, PANNEAUX_TOMBES, RAMPE, RAMPE_TOMBEE, TROUS_MURS, TROUS_PLAFOND } from './mesures';
+import { MUR_ECRANS, PANNEAUX_TOMBES, RAMPE, RAMPE_TOMBEE, TROUS_MURS, TROUS_PLAFOND, sourcesDuJour } from './mesures';
 
 const style = {
   resolution: 1,
@@ -338,6 +338,127 @@ function Plafond({ dims, style: s }) {
   );
 }
 
+/* ------------------------------------------------------------------ éclairage */
+
+function Eclairage({ dims, style: s }) {
+  const k = s.lumiere ?? 1;
+  const sources = sourcesDuJour(dims);
+  // Une cible par projecteur (la cible doit être dans la scène pour que sa position compte).
+  const cibles = useJetable(() => sources.map(() => new THREE.Object3D()), [sources.length]);
+  return (
+    <>
+      {/* Peu de lumière d'ambiance : ciel froid, rebond sombre. Le reste de la salle reste dans la pénombre. */}
+      <hemisphereLight args={['#aab3c2', '#2a2030', 1.1 * k]} />
+      <ambientLight intensity={0.3 * k} color="#8f8aa0" />
+      {sources.map((src, i) => (
+        <group key={src.cle}>
+          <spotLight position={src.de} target={cibles[i]} angle={0.55} penumbra={0.7}
+            intensity={14 * src.force * k} distance={9} decay={1.4} color={s.couleurJour} />
+          <primitive object={cibles[i]} position={src.vers} />
+          {/* Rebond : le jour renvoyé par le sol éclaire doucement les murs et les cadres autour de la flaque. */}
+          <pointLight position={[src.vers[0], 0.8, src.vers[2]]} intensity={4 * src.force * k}
+            distance={5} decay={1.5} color="#c3c8d6" />
+          <Faisceau de={src.de} vers={src.vers} rayon={src.rayon} force={src.force} style={s} />
+          <Flaque position={src.vers} taille={src.rayon[1] * 2.4} force={src.force} style={s} />
+        </group>
+      ))}
+      <Ombres dims={dims} />
+    </>
+  );
+}
+
+// Dégradé le long du faisceau : fort côté trou (v = 1), nul au sol (v = 0). Sert d'alphaMap.
+function dessinDegradeFaisceau(g, w, h) {
+  const d = g.createLinearGradient(0, 0, 0, h);
+  d.addColorStop(0, '#fff');
+  d.addColorStop(0.55, '#555');
+  d.addColorStop(1, '#000');
+  g.fillStyle = d;
+  g.fillRect(0, 0, w, h);
+}
+
+// Faisceau de jour : tronc de pyramide ouvert, additif, du trou vers le sol.
+function Faisceau({ de, vers, rayon, force, style: s }) {
+  const tex = useJetable(() => textureCanvas(4, 128, dessinDegradeFaisceau), []);
+  const mat = useJetable(() => new THREE.MeshBasicMaterial({
+    color: s.couleurJour, alphaMap: tex, transparent: true, opacity: 0.07 * force,
+    blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false,
+  }), [s, tex, force]);
+  const { milieu, quaternion, longueur } = useJetable(() => {
+    const a = new THREE.Vector3(...de), b = new THREE.Vector3(...vers);
+    const dir = a.clone().sub(b);
+    return {
+      milieu: a.clone().add(b).multiplyScalar(0.5),
+      longueur: dir.length(),
+      // le cylindre est dressé selon +y : on l'aligne sur l'axe sol → trou
+      quaternion: new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize()),
+    };
+  }, [de.join(), vers.join()]);
+  return (
+    <mesh position={milieu} quaternion={quaternion} material={mat} raycast={() => null}>
+      <cylinderGeometry args={[rayon[0], rayon[1], longueur, 24, 1, true]} />
+    </mesh>
+  );
+}
+
+// Flaque de lumière au sol, aux bords irréguliers. Sert d'alphaMap (noir = transparent).
+function dessinFlaque(g, w, h) {
+  g.fillStyle = '#000';
+  g.fillRect(0, 0, w, h);
+  g.filter = 'blur(10px)';
+  g.fillStyle = '#fff';
+  g.beginPath();
+  for (let i = 0; i <= 12; i++) {
+    const a = (i / 12) * Math.PI * 2, r = w * (0.26 + Math.random() * 0.1);
+    const x = w / 2 + Math.cos(a) * r, y = h / 2 + Math.sin(a) * r;
+    if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+  }
+  g.fill();
+  g.filter = 'none';
+}
+
+function Flaque({ position, taille, force, style: s }) {
+  const tex = useJetable(() => textureCanvas(128, 128, dessinFlaque), []);
+  const mat = useJetable(() => new THREE.MeshBasicMaterial({
+    color: s.couleurJour, alphaMap: tex, transparent: true, opacity: 0.28 * force,
+    blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
+  }), [s, tex, force]);
+  return (
+    <mesh position={[position[0], 0.006, position[2]]} rotation-x={-Math.PI / 2} material={mat} raycast={() => null}>
+      <planeGeometry args={[taille, taille]} />
+    </mesh>
+  );
+}
+
+// Ombres simulées : pied des murs et angles sous le plafond (comme dans les scènes précédentes).
+function Ombres({ dims }) {
+  const { largeur: W, hauteur: H, longueur: L } = dims;
+  const degrade = useJetable(() => textureCanvas(4, 128, (g, w, h) => {
+    const d = g.createLinearGradient(0, h, 0, 0);
+    d.addColorStop(0, '#fff');
+    d.addColorStop(1, '#000');
+    g.fillStyle = d;
+    g.fillRect(0, 0, w, h);
+  }), []);
+  const mat = useJetable(() => new THREE.MeshBasicMaterial({
+    color: '#0c0810', alphaMap: degrade, transparent: true, opacity: 0.55, depthWrite: false,
+  }), [degrade]);
+  return (
+    <group>
+      {[-1, 1].map((cote) => (
+        <group key={cote}>
+          <mesh position={[cote * (W / 2 - 0.004), 0.25, 0]} rotation-y={-cote * Math.PI / 2} material={mat}>
+            <planeGeometry args={[L, 0.5]} />
+          </mesh>
+          <mesh position={[cote * (W / 2 - 0.004), H - 0.45, 0]} rotation={[0, -cote * Math.PI / 2, Math.PI]} material={mat}>
+            <planeGeometry args={[L, 0.9]} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+}
+
 /* ------------------------------------------------------------------ décor */
 
 // Brouillard clair de poussière : le fond est voilé de lumière, pas de nuit.
@@ -345,4 +466,4 @@ function Decor({ dims, style: s }) {
   return <fog attach="fog" args={[s.couleurFond, 4, dims.longueur + 6]} />;
 }
 
-export default { style, Murs, Sol, Plafond, Decor };
+export default { style, Murs, Sol, Plafond, Eclairage, Decor };

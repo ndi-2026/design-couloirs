@@ -36,3 +36,20 @@ export const MUR_ECRANS = [
 // Rampes du plafond (reprises de 2031-2035). La droite est tombée : un tronçon pend en biais.
 export const RAMPE = { x: 1.7, descente: 0.25, largeur: 0.12, epaisseur: 0.06 };
 export const RAMPE_TOMBEE = { zHaut: -0.4, zBas: -4.4, yBas: 0.35 };
+
+// D'où vient le jour et où il tombe. Pour chaque trou : un projecteur froid placé dehors, braqué
+// vers une flaque au sol, un faisceau dessiné entre les deux, et la flaque elle-même.
+// (Pas d'ombres portées dans le moteur : une vraie lumière directionnelle éclairerait tout pareil.)
+export function sourcesDuJour(dims) {
+  const { largeur: W, hauteur: H } = dims;
+  return [
+    ...TROUS_PLAFOND.map((t, i) => ({
+      de: [t.x, H + 0.6, t.z], vers: [t.x * 0.6, 0, t.z - 0.5],
+      rayon: [Math.min(t.l, t.p) * 0.42, Math.min(t.l, t.p) * 0.75], force: 1, cle: `p${i}`,
+    })),
+    ...TROUS_MURS.map((t, i) => ({
+      de: [t.cote * (W / 2 + 0.6), t.y + 0.35, t.z], vers: [-t.cote * 0.7, 0, t.z - 0.6],
+      rayon: [Math.min(t.l, t.h) * 0.35, Math.min(t.l, t.h) * 0.6], force: t.h > 2 ? 0.8 : 0.5, cle: `m${i}`,
+    })),
+  ];
+}
