@@ -110,7 +110,7 @@ Aucune image pour l'instant. Idées à chercher :
 - [x] ambiance
 - [x] structure
 - [x] eclairage
-- [ ] decor
+- [x] decor
 - [ ] cadres
 - [ ] cartes
 - [ ] transition

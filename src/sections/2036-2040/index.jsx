@@ -1,7 +1,8 @@
 // 2036–2040 : « la salle abandonnée ». La salle de contrôle de 2031, en ruine ; seule l'IA fonctionne encore.
-// Étapes faites : ambiance, structure, éclairage. Le reste vient encore du moteur (src/moteur/defauts.jsx).
+// Étapes faites : ambiance, structure, éclairage, décor (decor.jsx, decor-ia.jsx). Le reste vient encore du moteur (src/moteur/defauts.jsx).
 import * as THREE from 'three';
 import { textureCanvas, useJetable } from '../../moteur/outils';
+import { Decor } from './decor';
 import { MUR_ECRANS, PANNEAUX_TOMBES, RAMPE, RAMPE_TOMBEE, TROUS_MURS, TROUS_PLAFOND, sourcesDuJour } from './mesures';
 
 const style = {
@@ -256,6 +257,7 @@ function MurEcrans({ dims, style: s }) {
 }
 
 // Ce qu'on voit par les trous : un ciel froid, une ville éteinte au loin. Hors brouillard.
+// Plans très grands : vus en biais à travers un trou, le regard porte loin le long du couloir.
 function Dehors({ dims, style: s }) {
   const { largeur: W, hauteur: H, longueur: L } = dims;
   const texCote = useJetable(() => textureCanvas(1024, 256, dessinCiel(s, true)), [s]);
@@ -264,12 +266,12 @@ function Dehors({ dims, style: s }) {
     <group>
       {[-1, 1].map((cote) => (
         <mesh key={cote} position={[cote * (W / 2 + 9), 3, 0]} rotation-y={-cote * Math.PI / 2}>
-          <planeGeometry args={[L + 30, 16]} />
+          <planeGeometry args={[L + 120, 40]} />
           <meshBasicMaterial map={texCote} toneMapped={false} fog={false} />
         </mesh>
       ))}
       <mesh position-y={H + 8} rotation-x={Math.PI / 2}>
-        <planeGeometry args={[W + 40, L + 40]} />
+        <planeGeometry args={[W + 120, L + 120]} />
         <meshBasicMaterial map={texHaut} toneMapped={false} fog={false} />
       </mesh>
     </group>
@@ -457,13 +459,6 @@ function Ombres({ dims }) {
       ))}
     </group>
   );
-}
-
-/* ------------------------------------------------------------------ décor */
-
-// Brouillard clair de poussière : le fond est voilé de lumière, pas de nuit.
-function Decor({ dims, style: s }) {
-  return <fog attach="fog" args={[s.couleurFond, 4, dims.longueur + 6]} />;
 }
 
 export default { style, Murs, Sol, Plafond, Eclairage, Decor };
