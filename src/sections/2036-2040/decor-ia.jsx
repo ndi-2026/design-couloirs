@@ -157,7 +157,7 @@ function dessinProcessus(g, w, h, t, s) {
 
 // Deux écrans de la bande, les plus proches de la porte, fonctionnent encore.
 const VIVANTS = [
-  { cote: -1, z: -5.45 }, // dernier emplacement de la bande (voir emplacementsBande dans decor.jsx)
+  { cote: -1, z: -5.45 }, // dernier emplacement de la bande (même pas que dans decor.jsx)
   { cote: 1, z: -5.45 },
 ];
 

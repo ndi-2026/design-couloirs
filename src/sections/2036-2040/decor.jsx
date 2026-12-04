@@ -42,7 +42,7 @@ function dessinEcranMort(graine) {
 const BANDE = { y: 3.05, largeur: 1.35, hauteur: 0.78, pas: 1.65 };
 
 // Emplacements de la bande d'écrans (comme en 2031), sauf là où le mur est troué.
-export function emplacementsBande(dims) {
+function emplacementsBande(dims) {
   const { longueur: L } = dims;
   const liste = [];
   for (const cote of [-1, 1]) {
