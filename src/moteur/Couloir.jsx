@@ -1,6 +1,7 @@
 // Assemble une section : structure, cadres placés selon placement.json (voir placement.js), porte, marqueur de retour.
 // Le moteur gère le placement et les clics ; la section ne fait que le rendu de chaque morceau.
 import { useLayoutEffect, useMemo, useState } from 'react';
+import * as THREE from 'three';
 import { useMusee } from './store';
 import { SECTIONS, dimensions } from './sections';
 import { placerCartes } from './placement';
@@ -40,17 +41,14 @@ function Repere({ texte }) {
   );
 }
 
-function Emplacement({ oeuvre, cote, z, dims, section, repere }) {
+function Emplacement({ oeuvre, pose, vue, section, repere }) {
   const [survol, survolProps] = useSurvol();
   const texture = useTextureOeuvre(oeuvre);
-  const x = cote * (dims.largeur / 2 - 0.06);         // cote : -1 gauche, +1 droite
-  const y = section.style.hauteurCadres;
-  const vue = { pos: [x - cote * 2.6, y, z], look: [x, y, z] };
   const { Cadre } = section;
   return (
     <group
-      position={[x, y, z]}
-      rotation-y={cote < 0 ? Math.PI / 2 : -Math.PI / 2}
+      position={pose.position}
+      rotation={pose.rotation}
       {...survolProps}
       onClick={(e) => { e.stopPropagation(); useMusee.getState().ouvrirOeuvre(oeuvre, vue); }}
     >
@@ -58,6 +56,26 @@ function Emplacement({ oeuvre, cote, z, dims, section, repere }) {
       {repere && <Repere texte={repere} />}
     </group>
   );
+}
+
+// Position, rotation et vue de clic d'un emplacement.
+// Sur un mur : calculées depuis le côté et z. Libre : données par la scène, la caméra recule selon la normale du cadre.
+function poseEmplacement(emplacement, dims, style) {
+  const L = dims.longueur;
+  if (emplacement.mur === 'libre') {
+    const { position, rotation, recul } = emplacement;
+    const normale = new THREE.Vector3(0, 0, 1).applyEuler(new THREE.Euler(...rotation));
+    const pos = new THREE.Vector3(...position).addScaledVector(normale, recul);
+    return { pose: { position, rotation }, vue: { pos: pos.toArray(), look: position } };
+  }
+  const cote = emplacement.mur === 'gauche' ? -1 : 1;
+  const z = L / 2 - dims.margeEntree - emplacement.z * (L - dims.margeEntree - dims.margeFond);
+  const x = cote * (dims.largeur / 2 - 0.06);
+  const y = style.hauteurCadres;
+  return {
+    pose: { position: [x, y, z], rotation: [0, cote < 0 ? Math.PI / 2 : -Math.PI / 2, 0] },
+    vue: { pos: [x - cote * 2.6, y, z], look: [x, y, z] },
+  };
 }
 
 export default function Couloir({ section }) {
@@ -95,10 +113,9 @@ export default function Couloir({ section }) {
       <Eclairage {...p} />
       {Decor && <Decor {...p} />}
 
-      {emplacements.map(({ carte, mur, z }, i) => (
-        <Emplacement key={carte.id} oeuvre={carte} cote={mur === 'gauche' ? -1 : 1} dims={dims} section={section}
-          z={L / 2 - dims.margeEntree - z * (L - dims.margeEntree - dims.margeFond)}
-          repere={emplacementsVisibles ? `#${i + 1} · ${mur} · z ${z}` : null} />
+      {emplacements.map((e, i) => (
+        <Emplacement key={e.carte.id} oeuvre={e.carte} section={section} {...poseEmplacement(e, dims, section.style)}
+          repere={emplacementsVisibles ? `#${i + 1} · ${e.mur}${e.mur === 'libre' ? '' : ` · z ${e.z}`}` : null} />
       ))}
 
       <group position={[0, 0, -L / 2 + 0.02]} {...porteProps}
