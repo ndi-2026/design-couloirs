@@ -64,7 +64,7 @@ Objets, toujours hors de la zone des cadres :
 - **Animations** : la pupille et l'iris de l'Œil, les bras, les drones, le scanner (balayage de 5 s, pause de 3 s), le convoyeur, les LED de calcul et les journaux qui défilent, sur la respiration lente des néons rouges.
 - Pas de propagande écrite en dehors de ces traces (affiches et slogans écartés).
 
-**Porte de l'Œil** (vers la salle finale) : une porte monumentale en deux battants, encadrée par l'Œil de Fable Omega, qui s'ouvre en son centre quand on clique. On entre « chez lui ». Elle ne dévoile rien de la salle finale.
+**Porte de l'Œil** (vers la salle finale) : deux battants d'acier qui portent l'emblème coupé par la jointure, un chambranle liseré de rouge, et l'Œil posé au-dessus comme une clé de voûte. Au survol, la jointure s'embrase et les battants s'écartent sur une lumière rouge. On entre « chez lui », sans rien voir de la salle finale. Tant que le moteur n'a pas de section suivante, elle reste scellée (« VERROUILLÉ »).
 
 **Cadres : vitrine de spécimen**. Caisson d'acier sombre, carte au fond derrière une vitre, joint rouge discret, plaque d'inventaire « PIÈCE 08-nn · COLLECTION F.Ω ». Au survol, une ligne laser rouge balaie la carte. Lumière froide de musée sur chaque vitrine. Tous les cadres sont identiques.
 
