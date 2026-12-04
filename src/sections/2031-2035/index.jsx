@@ -1,7 +1,9 @@
 // 2031–2035 : « la salle de contrôle ». Le monde est délégué à un seul modèle ; personne aux commandes.
-// Étapes faites : ambiance, structure, éclairage. Le reste vient encore du moteur (src/moteur/defauts.jsx).
+// Étapes faites : ambiance, structure, éclairage, décor (decor.jsx, passe A). Le reste vient encore du moteur (src/moteur/defauts.jsx).
+import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { textureCanvas, useJetable } from '../../moteur/outils';
+import { Decor } from './decor';
 import { MUR_ECRANS, RAMPE } from './mesures';
 
 const style = {
@@ -221,6 +223,13 @@ function Neons({ dims, style: s }) {
     blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
   }), [s, texHalo]);
   const yTube = H - RAMPE.descente - RAMPE.epaisseur / 2 - 0.015;
+  // Les néons « respirent » lentement, tous ensemble (cycle de ~6 s) : le système est calme.
+  const vif = useJetable(() => new THREE.Color(s.couleurNeonVif), [s]);
+  useFrame(({ clock }) => {
+    const r = 0.5 + 0.5 * Math.sin(clock.elapsedTime * 1.05);
+    matHalo.opacity = 0.4 + 0.25 * r;
+    matTube.color.copy(vif).multiplyScalar(0.8 + 0.3 * r);
+  });
 
   return (
     <group>
@@ -275,13 +284,6 @@ function Ombres({ dims }) {
       </mesh>
     </group>
   );
-}
-
-/* ------------------------------------------------------------------ décor */
-
-// Brouillard violet nuit, assez présent : le fond du couloir se perd dans la pénombre.
-function Decor({ dims, style: s }) {
-  return <fog attach="fog" args={[s.couleurFond, 5, dims.longueur + 4]} />;
 }
 
 export default { style, Murs, Sol, Plafond, Eclairage, Decor };

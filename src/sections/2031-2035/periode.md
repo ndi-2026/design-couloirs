@@ -47,10 +47,9 @@ Objets, hors de la zone des cadres :
 - **Néons** le long du plafond et au pied des murs, qui « respirent » lentement, tous en même temps.
 - **Grand écran du fond** : « Fable 79 · tous les systèmes fonctionnent normalement ✓ ».
 - **Menace discrète, plus présente vers la porte** :
-  - une fenêtre qui se copie toute seule d'un écran à l'autre, de plus en plus souvent près du fond ;
-  - un curseur qui bouge sur un écran de pupitre, sans personne devant ;
-  - une petite jauge ambre « mémoire empruntée » près de la porte, qui grimpe lentement ;
+  - une fenêtre « f81 · copie » qui se copie toute seule d'un écran à l'autre, d'abord près de la porte puis vers l'entrée ;
   - le numéro de version du grand écran qui passe sans bruit de 79 à 80, puis 81.
+  (Essayés puis abandonnés : un curseur fantôme sur un pupitre et une jauge « mémoire empruntée » près de la porte, invisibles depuis les points de vue du joueur.)
 - Aucune guerre, aucune arme, aucun robot militaire.
 
 ## Placement des cartes
@@ -75,7 +74,7 @@ Aucune image pour l'instant. Idées à chercher :
 - [x] ambiance
 - [x] structure
 - [x] eclairage
-- [ ] decor
+- [x] decor
 - [ ] cadres
 - [ ] cartes
 - [ ] transition
