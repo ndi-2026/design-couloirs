@@ -66,11 +66,12 @@ Objets, toujours hors de la zone des cadres :
 
 **Porte de l'Œil** (vers la salle finale) : une porte monumentale en deux battants, encadrée par l'Œil de Fable Omega, qui s'ouvre en son centre quand on clique. On entre « chez lui ». Elle ne dévoile rien de la salle finale.
 
+**Cadres : vitrine de spécimen**. Caisson d'acier sombre, carte au fond derrière une vitre, joint rouge discret, plaque d'inventaire « PIÈCE 08-nn · COLLECTION F.Ω ». Au survol, une ligne laser rouge balaie la carte. Lumière froide de musée sur chaque vitrine. Tous les cadres sont identiques.
+
 ## Placement des cartes
 
-« **Allée d'honneur** » : les cartes forment des paires face à face entre les piliers, dans l'ordre chronologique, dans les travées entre les colonnes de calcul. **La dernière carte de la salle (Cronos 2.0, 2046, celle du twist) est toujours seule au fond**, à côté de la porte de l'Œil.
-- 1 carte : seule au fond, près de la porte.
-- 2 à 6 cartes : les premières en paires (gauche puis droite), avec une demi-paire si le compte est impair, puis la dernière seule au fond. Le couloir garde 14 m : les trois travées correspondent aux positions z 0, 0,5 et 1.
+**Cronos 2.0 (2046, la carte du twist) passe dans la salle finale** (décision du 2026-12-04). Dans les données de l'équipe contenu, elle appartient encore à 2041-2046 : il faut leur demander de changer sa section. Il reste ici 4 cartes : Fable Omega, Ogive Killer, Agriculture humaine, Prototype de voyage dans le temps.
+Les cartes sont rangées dans les trois travées entre les colonnes de calcul (positions z 0, 0,5 et 1 ; couloir de 14 m). Disposition à définir à l'étape `cartes`.
 
 ## Transition d'entrée
 
@@ -91,6 +92,6 @@ Aucune image pour l'instant. Idées à chercher :
 - [x] structure
 - [x] eclairage
 - [x] decor
-- [ ] cadres
+- [x] cadres
 - [ ] cartes
 - [ ] transition

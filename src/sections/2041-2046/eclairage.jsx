@@ -1,10 +1,9 @@
 // Éclairage de 2041–2046 : rampes néon rouges qui respirent ensemble, halos dessinés,
-// et une lumière froide de musée sur chaque cadre pour garder les cartes lisibles.
+// et la lumière froide de musée que chaque cadre emporte (voir cadre.jsx) pour garder les cartes lisibles.
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { textureCanvas, useJetable } from '../../moteur/outils.js';
-import { Cadre as CadreDefaut } from '../../moteur/defauts.jsx';
 
 const PERIODE_RESPIRATION = 4; // secondes : toute la salle respire au même rythme
 
@@ -101,7 +100,7 @@ export function Eclairage(props) {
 }
 
 // Lumière froide de musée : un projecteur blanc acier au-dessus de chaque cadre, dirigé sur la toile.
-function LumiereCadre({ style: s }) {
+export function LumiereCadre({ style: s }) {
   const cible = useMemo(() => new THREE.Object3D(), []);
   return (
     <>
@@ -109,15 +108,5 @@ function LumiereCadre({ style: s }) {
       <spotLight position={[0, 1.4, 1.5]} target={cible} color={s.couleurLumiereCadre}
         intensity={14} angle={0.5} penumbra={0.7} distance={5} decay={2} />
     </>
-  );
-}
-
-// Provisoire : le cadre par défaut du moteur, plus sa lumière froide. L'étape « cadres » le remplacera.
-export function Cadre(props) {
-  return (
-    <group>
-      <CadreDefaut {...props} />
-      <LumiereCadre {...props} />
-    </group>
   );
 }
