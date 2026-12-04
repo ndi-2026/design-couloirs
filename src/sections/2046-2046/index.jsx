@@ -1,7 +1,8 @@
 // 2046 : « la salle de Cronos ». Salle IX, après la porte de l'Œil : une salle noire, un pupitre, une carte.
-// Étapes faites : ambiance, structure, eclairage. Le reste vient encore du moteur (src/moteur/defauts.jsx).
+// Étapes faites : ambiance, structure, eclairage, decor. Le reste vient encore du moteur (src/moteur/defauts.jsx).
 import { Murs, Sol, Plafond } from './structure.jsx';
 import { Eclairage } from './eclairage.jsx';
+import { Pupitre, Poussiere, Porte, MarqueurRetour } from './decor.jsx';
 
 const style = {
   resolution: 1,              // pas de filtre rétro, comme la salle VIII
@@ -17,8 +18,14 @@ const style = {
 };
 
 // Brouillard noir dense : on ne voit que le sol près du pupitre, jamais les murs ni le plafond.
-function Decor() {
-  return <fog attach="fog" args={[style.couleurFond, 2, 9]} />;
+function Decor(props) {
+  return (
+    <>
+      <fog attach="fog" args={[style.couleurFond, 2, 9]} />
+      <Pupitre {...props} />
+      <Poussiere {...props} />
+    </>
+  );
 }
 
-export default { style, Murs, Sol, Plafond, Eclairage, Decor };
+export default { style, Murs, Sol, Plafond, Eclairage, Decor, Porte, MarqueurRetour };

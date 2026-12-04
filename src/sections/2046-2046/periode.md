@@ -5,14 +5,14 @@
 Salle IX, après la porte de l'Œil de la salle VIII. Elle ne couvre plus une période : il n'y a que **2046**, l'année où le musée a été construit. Le dossier s'appelle `2046-2046` pour que le moteur le lise sans changement.
 Cette salle n'expose qu'une carte : **Machine Fable Cronos 2.0** (2046, mythique). Cette machine a extrait le visiteur de son époque pour l'amener dans ce musée. La carte révèle le twist en toutes lettres : ce musée est un piège, et la suite, ce sont les fermes biologiques.
 Dans ndi-2026, cette carte se mérite. Tant qu'on ne l'a pas, on n'en voit que le dos, avec un compteur. Quand on l'a, la refermer lance la cinématique de fin : citation de Good, portail temporel, ferme à humains, écran bleu. Cette logique reste côté ndi-2026. Ici, on ne fait que la salle.
-Choix : après le palais rouge saturé, une **rupture totale**. Une salle noire et sobre, où il ne reste qu'un pupitre et la carte.
+Choix : après le palais rouge saturé, une **rupture totale**. Une salle noire et sobre, où il ne reste qu'un pupitre et la carte. Pas de sortie : il n'y a plus rien après.
 
 ## Ce qu'on veut faire ressentir
 
 - Le silence après le vacarme : plus de machines, plus de rouge, plus rien qui bouge.
 - La solennité d'une pièce de musée unique : tout le couloir menait à cet objet.
 - Le malaise du vide : la salle est trop grande, trop noire, et on ne voit pas ses murs.
-- Un trou au fond, qu'on comprend sans qu'on nous l'explique.
+- Le bout du chemin : pas de porte, pas de sortie, seulement le noir derrière le pupitre.
 
 ## Rendu technique visé
 
@@ -29,14 +29,14 @@ Choix : après le palais rouge saturé, une **rupture totale**. Une salle noire 
 | Sol (pierre noire mate) | `#0a0a0c` |
 | Pupitre (métal noir satiné) | `#1a1a1e` |
 | Lumière du projecteur | `#ffffff` (blanc neutre) |
-| Trou | `#000000` (noir pur, sans lueur) |
 
 ## Décor
 
 - **Salle** : murs et plafond absents ou perdus dans le noir. On n'en devine pas les limites. Longueur : 10 m, plus courte que les autres salles. Le pupitre est reculé d'environ 1 m depuis le centre (décision du 2026-12-04) : le marqueur de retour du moteur tombe au centre, il reste hors de la lumière.
 - **Pupitre** au centre : un lutrin sobre (pied fin, plateau incliné vers le visiteur) qui porte la carte.
 - **Projecteur** : fixé au plafond, au-dessus du pupitre. Son faisceau tombe droit vers le sol et découpe un disque de lumière autour du pupitre.
-- **Trou dans le sol**, au fond, à la place de la porte : une fosse rectangulaire aux bords nets, d'un noir plus profond que le reste. On la voit, mais on ne peut pas encore y tomber (la chute viendra plus tard, côté ndi-2026).
+- **Pas de sortie** : ni porte ni trou au fond (la fosse a été essayée puis retirée le 2026-12-04). Derrière le pupitre, seulement le noir.
+- **Marqueur de retour** : une fine flèche grise au sol, sans texte, entre l'entrée et le disque de lumière.
 - **Animations** : une seule, une poussière très lente qui flotte dans le faisceau.
 - Aucun texte, aucune inscription.
 
@@ -54,7 +54,6 @@ Les battants de l'Œil se referment derrière nous. Noir complet et silence pend
 Pas de moodboard (décision du 2026-12-04 : on teste directement). Références en tête :
 - objet de musée isolé sous un unique spot, dans le noir ;
 - lutrins et pupitres de lecture minimalistes ;
-- fosse ou ouverture dans un sol sombre (architecture brutaliste, mémoriaux).
 
 ## État
 
@@ -62,7 +61,7 @@ Pas de moodboard (décision du 2026-12-04 : on teste directement). Références 
 - [x] ambiance
 - [x] structure
 - [x] eclairage
-- [ ] decor
+- [x] decor
 - [ ] cadres
 - [ ] cartes
 - [ ] transition

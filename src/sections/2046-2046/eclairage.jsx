@@ -42,6 +42,7 @@ function materiauFaisceau(couleur) {
 }
 
 // Halo au sol : bord doux du disque de lumière, plus large que la tache du projecteur.
+const TAILLE_HALO = R * 2.3;
 function textureHalo() {
   return textureCanvas(256, 256, (g, w, h) => {
     const d = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
@@ -58,17 +59,20 @@ export function Eclairage({ style }) {
   const couleur = style.couleurProjecteur;
   const faisceau = useJetable(() => materiauFaisceau(couleur), [couleur]);
   const halo = useJetable(textureHalo, []);
+  // Cible du spot, au sol sous le projecteur (sans elle, le spot vise le centre de la salle et penche).
+  const cible = useJetable(() => new THREE.Object3D(), []);
   return (
     <group position-z={PUPITRE_Z}>
       {/* La vraie lumière : un spot étroit, bord adouci, rien d'autre. */}
-      <spotLight position={[0, H, 0]} angle={ANGLE} penumbra={0.35} intensity={900} decay={2} distance={0} color={couleur} />
+      <primitive object={cible} />
+      <spotLight target={cible} position={[0, H, 0]} angle={ANGLE} penumbra={0.35} intensity={900} decay={2} distance={0} color={couleur} />
       {/* Faisceau dessiné, du projecteur jusqu'au sol. */}
       <mesh position-y={H / 2} material={faisceau}>
         <cylinderGeometry args={[0.09, R, H, 48, 1, true]} />
       </mesh>
       {/* Halo au sol. */}
       <mesh position-y={0.005} rotation-x={-Math.PI / 2}>
-        <planeGeometry args={[R * 2.6, R * 2.6]} />
+        <planeGeometry args={[TAILLE_HALO, TAILLE_HALO]} />
         <meshBasicMaterial map={halo} color={couleur} transparent depthWrite={false} blending={THREE.AdditiveBlending} fog={false} />
       </mesh>
       {/* L'objectif du projecteur, seul point visible au plafond. */}
