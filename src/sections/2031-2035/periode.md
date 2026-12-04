@@ -73,7 +73,7 @@ Aucune image pour l'instant. Idées à chercher :
 
 - [ ] Brief validé (periode.md + moodboard)
 - [x] ambiance
-- [ ] structure
+- [x] structure
 - [ ] eclairage
 - [ ] decor
 - [ ] cadres
