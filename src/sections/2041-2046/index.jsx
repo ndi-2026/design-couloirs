@@ -1,5 +1,6 @@
 // 2041–2046 : « le palais de Fable Omega ». Les machines gouvernent ; l'humanité n'est plus qu'une trace.
-// Étapes faites : ambiance. Le reste vient encore du moteur (src/moteur/defauts.jsx).
+// Étapes faites : ambiance, eclairage. Le reste vient encore du moteur (src/moteur/defauts.jsx).
+import { Eclairage, Cadre } from './eclairage.jsx';
 
 const style = {
   resolution: 1,              // la 3D la plus « belle » du couloir, pas de filtre rétro
@@ -14,21 +15,12 @@ const style = {
   couleurRougeVif: '#ff3b2f',   // émissifs : yeux, néons, voyants
   couleurHalo: '#7a1410',       // halos rouges dessinés
   couleurTexte: '#e8e2e0',      // inscriptions, blanc cassé
+  couleurLumiereCadre: '#dfe8ff', // lumière froide de musée sur les cadres
 };
-
-// Lumière d'ambiance rouge (provisoire : l'étape « eclairage » ajoutera les sources).
-function Eclairage({ style: s }) {
-  return (
-    <>
-      <hemisphereLight args={[s.couleurRougeVif, '#2a0000', 2]} />
-      <ambientLight color={s.couleurRegime} intensity={0.8} />
-    </>
-  );
-}
 
 // Brouillard rouge sombre, léger : la galerie se voit presque entière et se fond dans le rouge.
 function Decor({ dims, style: s }) {
   return <fog attach="fog" args={[s.couleurFond, 8, dims.longueur + 8]} />;
 }
 
-export default { style, Eclairage, Decor };
+export default { style, Eclairage, Decor, Cadre };

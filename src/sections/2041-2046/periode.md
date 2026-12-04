@@ -80,7 +80,7 @@ Aucune image pour l'instant. Idées à chercher :
 - [x] Brief validé (periode.md + moodboard)
 - [x] ambiance
 - [ ] structure
-- [ ] eclairage
+- [x] eclairage
 - [ ] decor
 - [ ] cadres
 - [ ] cartes
